@@ -21,7 +21,11 @@
         /* Сетка товаров */
         .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 20px; }
         .product-card { background-color: #1a1a1a; border-radius: 15px; padding: 15px; text-align: center; border: 1px solid #333333; display: flex; flex-direction: column; justify-content: space-between; }
-        .product-image { width: 100%; height: 160px; background-color: #ffffff; border-radius: 10px; margin-bottom: 10px; object-fit: contain; padding: 10px; }
+        
+        /* ИСПРАВЛЕНИЕ КАРТИНОК */
+        .product-image-wrapper { width: 100%; height: 160px; background-color: #ffffff; border-radius: 10px; margin-bottom: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .product-image { width: 100%; height: 100%; object-fit: cover; }
+        
         .product-title { font-size: 14px; margin-bottom: 5px; font-weight: bold; min-height: 36px; line-height: 1.2; }
         .product-old-price { color: #888888; text-decoration: line-through; font-size: 12px; margin-bottom: 2px; }
         .product-price { color: #FF7A00; font-weight: bold; font-size: 18px; margin-bottom: 10px; }
@@ -48,10 +52,7 @@
         <button class="cart-btn" onclick="toggleCart()">Корзина (<span id="cart-count">0</span>)</button>
     </header>
 
-    <div class="categories" id="category-list">
-        <!-- Кнопки категорий будут здесь -->
-    </div>
-
+    <div class="categories" id="category-list"></div>
     <div class="products" id="product-list"></div>
 
     <div class="cart-modal" id="cart-modal">
@@ -74,11 +75,9 @@
     </div>
 
     <script>
-        // --- НАСТРОЙКИ БОТА ---
         const TELEGRAM_TOKEN = '9129683771:AAEzwR7KwIXgANZgUXHlGwH24anwpHTWySs';
         const TELEGRAM_CHAT_ID = '8534599278';
 
-        // --- БАЗА КАРТИНОК ---
         const images = {
             iphoneWhite: "https://upload.wikimedia.org/wikipedia/commons/8/8f/White_iPhone_17.jpg",
             iphoneBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mist_Blue_iPhone_17.jpg/1920px-Mist_Blue_iPhone_17.jpg",
@@ -103,47 +102,46 @@
             ipad: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/11-inch_iPad_Pro_M5_with_Apple_Pencil_Pro.jpg/1920px-11-inch_iPad_Pro_M5_with_Apple_Pencil_Pro.jpg"
         };
 
-        // --- ВСЕ ВАШИ ТОВАРЫ С КАРТИНКАМИ ---
+        // Названия сделаны уникальными для порядка
         const products = [
-            { id: 1, title: "iPhone 17 256гб", price: 30000, oldPrice: 79990, category: "iPhone", image: images.iphoneWhite },
-            { id: 2, title: "iPhone 16 Pro 512гб", price: 29500, oldPrice: 82000, category: "iPhone", image: images.iphoneBlack },
-            { id: 3, title: "iPhone 17 air 512гб", price: 33000, oldPrice: 84000, category: "iPhone", image: images.iphoneAirGold },
-            { id: 4, title: "iPhone 17 Air 256гб", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphoneBlue },
-            { id: 5, title: "iPhone 17 Pro Max 1тб", price: 50000, oldPrice: 143000, category: "iPhone", image: images.iphoneOrangePro },
-            { id: 6, title: "iPhone 17 Pro Max 512гб", price: 44000, oldPrice: 140000, category: "iPhone", image: images.iphoneDeepBlue },
-            { id: 7, title: "iPhone 17 Pro 256гб", price: 37000, oldPrice: 105000, category: "iPhone", image: images.iphoneSilverPro },
-            { id: 8, title: "iPhone 17 Pro 512гб", price: 39000, oldPrice: 125000, category: "iPhone", image: images.iphoneBlack },
-            { id: 9, title: "iPhone 17 Pro Max 512гб", price: 40000, oldPrice: 136000, category: "iPhone", image: images.iphoneOrangePro },
-            { id: 10, title: "iPhone 17 pro 256гб", price: 36000, oldPrice: 103000, category: "iPhone", image: images.iphoneDeepBlue },
-            { id: 11, title: "iPhone 17 air 256гб", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphoneAirBlack },
-            { id: 12, title: "iPhone 17 Pro 256гб", price: 36000, oldPrice: 134000, category: "iPhone", image: images.iphoneSilverPro },
+            { id: 1, title: "iPhone 17 256гб (Белый)", price: 30000, oldPrice: 79990, category: "iPhone", image: images.iphoneWhite },
+            { id: 2, title: "iPhone 16 Pro 512гб (Черный)", price: 29500, oldPrice: 82000, category: "iPhone", image: images.iphone16ProWhite },
+            { id: 3, title: "iPhone 17 Air 512гб (Золотой)", price: 33000, oldPrice: 84000, category: "iPhone", image: images.iphoneAirGold },
+            { id: 4, title: "iPhone 17 Air 256гб (Голубой)", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphoneBlue },
+            { id: 5, title: "iPhone 17 Pro Max 1тб (Оранж)", price: 50000, oldPrice: 143000, category: "iPhone", image: images.iphoneOrangePro },
+            { id: 6, title: "iPhone 17 Pro Max 512гб (Синий)", price: 44000, oldPrice: 140000, category: "iPhone", image: images.iphoneDeepBlue },
+            { id: 7, title: "iPhone 17 Pro 256гб (Серебро)", price: 37000, oldPrice: 105000, category: "iPhone", image: images.iphoneSilverPro },
+            { id: 8, title: "iPhone 17 Pro 512гб (Черный)", price: 39000, oldPrice: 125000, category: "iPhone", image: images.iphoneBlack },
+            { id: 9, title: "iPhone 17 Pro Max 512гб (Оранж)", price: 40000, oldPrice: 136000, category: "iPhone", image: images.iphoneOrangePro },
+            { id: 10, title: "iPhone 17 Pro 256гб (Синий)", price: 36000, oldPrice: 103000, category: "iPhone", image: images.iphoneDeepBlue },
+            { id: 11, title: "iPhone 17 Air 256гб (Черный)", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphoneAirBlack },
+            { id: 12, title: "iPhone 17 Pro 256гб (Серебро 2)", price: 36000, oldPrice: 134000, category: "iPhone", image: images.iphoneSilverPro },
             { id: 13, title: "iPhone 16 Pro Max 512гб", price: 30250, oldPrice: 131000, category: "iPhone", image: images.iphone16ProMaxNatural },
-            { id: 14, title: "iPhone 17 Air 256гб", price: 30000, oldPrice: 77000, category: "iPhone", image: images.iphoneAirGold },
-            { id: 15, title: "iPhone 18 Pro 256гб", price: 50000, oldPrice: 140000, category: "iPhone", image: images.iphone18ProBlue },
-            { id: 16, title: "iPhone 18 Pro 512гб", price: 57000, oldPrice: 149000, category: "iPhone", image: images.iphone18ProBlack },
-            { id: 17, title: "iPhone 18 Pro 256гб", price: 52000, oldPrice: 142000, category: "iPhone", image: images.iphone18ProBlue },
-            { id: 18, title: "iPhone 18 Pro 512гб", price: 60000, oldPrice: 170000, category: "iPhone", image: images.iphone18ProBlack },
-            { id: 19, title: "iPhone 17 Pro Max 512гб", price: 42000, oldPrice: 135000, category: "iPhone", image: images.iphoneDeepBlue },
-            { id: 20, title: "iPhone 18 Pro Max 256гб", price: 62000, oldPrice: 210000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 21, title: "iPhone 18 Pro Max 512", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 22, title: "iPhone 17 256гб", price: 30000, oldPrice: 80000, category: "iPhone", image: images.iphoneGreen },
-            { id: 23, title: "iPhone 17 256гб", price: 30000, oldPrice: 82000, category: "iPhone", image: images.iphoneLavender },
-            { id: 24, title: "iPhone 18 Pro Max 512", price: 60000, oldPrice: 189000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 25, title: "iPhone 18 Pro Max 512", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 26, title: "iPhone 16 Pro 256гб", price: 29000, oldPrice: 78000, category: "iPhone", image: images.iphone16ProWhite },
-            { id: 27, title: "iPhone 18 Pro 256гб", price: 50000, oldPrice: 139000, category: "iPhone", image: images.iphone18ProBlue },
-            { id: 28, title: "iPhone 18 Pro 256гб", price: 53000, oldPrice: 145000, category: "iPhone", image: images.iphone18ProBlack },
-            { id: 29, title: "iPhone Duo 256гб", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphoneSilverPro }, // Заглушка
-            { id: 30, title: "iPhone 18 Pro Max 1TB", price: 80000, oldPrice: 176000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 31, title: "iPhone 18 Pro 1TB", price: 60000, oldPrice: 165000, category: "iPhone", image: images.iphone18ProBlack },
-            { id: 32, title: "iPhone Duo 256гб", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphoneSilverPro }, // Заглушка
+            { id: 14, title: "iPhone 17 Air 256гб (Золотой)", price: 30000, oldPrice: 77000, category: "iPhone", image: images.iphoneAirGold },
+            { id: 15, title: "iPhone 18 Pro 256гб (Голубой)", price: 50000, oldPrice: 140000, category: "iPhone", image: images.iphone18ProBlue },
+            { id: 16, title: "iPhone 18 Pro 512гб (Черный)", price: 57000, oldPrice: 149000, category: "iPhone", image: images.iphone18ProBlack },
+            { id: 17, title: "iPhone 18 Pro 256гб (Голубой 2)", price: 52000, oldPrice: 142000, category: "iPhone", image: images.iphone18ProBlue },
+            { id: 18, title: "iPhone 18 Pro 512гб (Черный 2)", price: 60000, oldPrice: 170000, category: "iPhone", image: images.iphone18ProBlack },
+            { id: 19, title: "iPhone 17 Pro Max 512гб (Синий 2)", price: 42000, oldPrice: 135000, category: "iPhone", image: images.iphoneDeepBlue },
+            { id: 20, title: "iPhone 18 Pro Max 256гб (Бордовый)", price: 62000, oldPrice: 210000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
+            { id: 21, title: "iPhone 18 Pro Max 512гб (Бордовый)", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
+            { id: 22, title: "iPhone 17 256гб (Зеленый)", price: 30000, oldPrice: 80000, category: "iPhone", image: images.iphoneGreen },
+            { id: 23, title: "iPhone 17 256гб (Лаванда)", price: 30000, oldPrice: 82000, category: "iPhone", image: images.iphoneLavender },
+            { id: 24, title: "iPhone 18 Pro Max 512гб (Бордовый 2)", price: 60000, oldPrice: 189000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
+            { id: 25, title: "iPhone 18 Pro Max 512гб (Бордовый 3)", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
+            { id: 26, title: "iPhone 16 Pro 256гб (Белый)", price: 29000, oldPrice: 78000, category: "iPhone", image: images.iphone16ProWhite },
+            { id: 27, title: "iPhone 18 Pro 256гб (Голубой 3)", price: 50000, oldPrice: 139000, category: "iPhone", image: images.iphone18ProBlue },
+            { id: 28, title: "iPhone 18 Pro 256гб (Черный 3)", price: 53000, oldPrice: 145000, category: "iPhone", image: images.iphone18ProBlack },
+            { id: 29, title: "iPhone Duo 256гб (Серебро)", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphoneSilverPro },
+            { id: 30, title: "iPhone 18 Pro Max 1TB (Бордовый)", price: 80000, oldPrice: 176000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
+            { id: 31, title: "iPhone 18 Pro 1TB (Черный)", price: 60000, oldPrice: 165000, category: "iPhone", image: images.iphone18ProBlack },
+            { id: 32, title: "iPhone Duo 256гб (Серебро 2)", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphoneSilverPro },
             { id: 33, title: "Galaxy S26 Ultra 256гб", price: 27000, oldPrice: 82900, category: "Android", image: images.samsung },
             { id: 34, title: "Xiaomi 17 Ultra 512гб", price: 32000, oldPrice: 102000, category: "Android", image: images.xiaomi },
             { id: 35, title: "Xiaomi 17 Ultra 1TB", price: 35000, oldPrice: 120000, category: "Android", image: images.xiaomi },
             { id: 36, title: "Google Pixel Pro Fold 256гб", price: 35500, oldPrice: 121000, category: "Android", image: images.google },
             { id: 37, title: "Apple Watch Ultra 3 Black", price: 25000, oldPrice: 62000, category: "Apple Watch", image: images.watch },
             { id: 38, title: "Apple Watch Ultra 3 Natural", price: 25000, oldPrice: 61000, category: "Apple Watch", image: images.watch },
-            // Добавим PlayStation и iPad для полноты (можно заменить названия и цены позже)
             { id: 39, title: "PlayStation 5", price: 60000, oldPrice: 80000, category: "PlayStation", image: images.playstation },
             { id: 40, title: "iPad Pro 11 M5", price: 70000, oldPrice: 90000, category: "iPad", image: images.ipad }
         ];
@@ -151,11 +149,9 @@
         let cart = [];
         let currentCategory = "Все";
 
-        // Функция для отрисовки кнопок категорий
         function renderCategories() {
             const categoryList = document.getElementById('category-list');
             const categories = ["Все", "iPhone", "Android", "Apple Watch", "iPad", "PlayStation"];
-            
             categoryList.innerHTML = '';
             categories.forEach(cat => {
                 const btn = document.createElement('button');
@@ -166,14 +162,12 @@
             });
         }
 
-        // Функция фильтрации товаров
         function filterCategory(category) {
             currentCategory = category;
-            renderCategories(); // Обновляем активную кнопку
-            renderProducts(); // Перерисовываем товары
+            renderCategories();
+            renderProducts();
         }
 
-        // Функция отрисовки товаров (с учетом фильтра)
         function renderProducts() {
             const productList = document.getElementById('product-list');
             productList.innerHTML = '';
@@ -187,7 +181,9 @@
                 card.className = 'product-card';
                 card.innerHTML = `
                     <div>
-                        <img src="${product.image}" class="product-image" alt="${product.title}">
+                        <div class="product-image-wrapper">
+                            <img src="${product.image}" class="product-image" alt="${product.title}">
+                        </div>
                         <h3 class="product-title">${product.title}</h3>
                         <div class="product-old-price">${product.oldPrice.toLocaleString()} ₽</div>
                         <div class="product-price">${product.price.toLocaleString()} ₽</div>
@@ -294,7 +290,6 @@
             }
         }
 
-        // Инициализация при загрузке
         renderCategories();
         renderProducts();
     </script>
