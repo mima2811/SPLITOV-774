@@ -32,7 +32,11 @@
         .cart-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
         .close-cart { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
         .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 10px; }
-        .checkout-btn { background-color: #FF7A00; color: #111; width: 100%; padding: 15px; border: none; border-radius: 5px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        
+        /* Форма заказа */
+        .order-form { display: none; margin-top: 20px; border-top: 1px solid #444; padding-top: 15px; }
+        .order-form input { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #444; background: #333; color: #fff; }
+        .checkout-btn { background-color: #FF7A00; color: #111; width: 100%; padding: 15px; border: none; border-radius: 5px; font-weight: bold; margin-top: 10px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -52,9 +56,7 @@
         <button class="category-btn">AirPods</button>
     </div>
 
-    <div class="products" id="product-list">
-        <!-- Товары будут здесь -->
-    </div>
+    <div class="products" id="product-list"></div>
 
     <div class="cart-modal" id="cart-modal">
         <div class="cart-content">
@@ -62,15 +64,24 @@
                 <h2>Ваша корзина</h2>
                 <button class="close-cart" onclick="toggleCart()">&times;</button>
             </div>
-            <div id="cart-items">
-                <p>Корзина пуста</p>
+            <div id="cart-items"><p>Корзина пуста</p></div>
+            
+            <button class="checkout-btn" id="start-order-btn" onclick="showOrderForm()">Оформить заказ</button>
+
+            <div class="order-form" id="order-form">
+                <input type="text" id="customer-name" placeholder="Ваше имя">
+                <input type="tel" id="customer-phone" placeholder="Ваш телефон">
+                <input type="text" id="customer-address" placeholder="Адрес доставки">
+                <button class="checkout-btn" onclick="sendOrder()">Подтвердить заказ</button>
             </div>
-            <button class="checkout-btn" onclick="alert('Функция оформления заказа появится на следующем шаге!')">Оформить заказ</button>
         </div>
     </div>
 
     <script>
-        // Тестовые данные (потом заменим на реальные)
+        // --- НАСТРОЙКИ БОТА ---
+        const TELEGRAM_TOKEN = '9129683771:AAEzwR7KwIXgANZgUXHlGwH24anwpHTWySs';
+        const TELEGRAM_CHAT_ID = '8534599278';
+
         const products = [
             { id: 1, title: "iPhone 15 Pro", price: 100000, category: "iPhone" },
             { id: 2, title: "Samsung S24", price: 80000, category: "Android" },
@@ -82,10 +93,8 @@
 
         let cart = [];
 
-        // Отображение товаров
-        const productList = document.getElementById('product-list');
-        
         function renderProducts() {
+            const productList = document.getElementById('product-list');
             productList.innerHTML = '';
             products.forEach(product => {
                 const card = document.createElement('div');
@@ -100,11 +109,11 @@
             });
         }
 
-        // Логика корзины
         function addToCart(id) {
             const product = products.find(p => p.id === id);
             cart.push(product);
             updateCartCount();
+            toggleCart(); // Открываем корзину при добавлении
         }
 
         function updateCartCount() {
@@ -114,14 +123,19 @@
         function toggleCart() {
             const modal = document.getElementById('cart-modal');
             const itemsDiv = document.getElementById('cart-items');
+            const orderForm = document.getElementById('order-form');
+            const startBtn = document.getElementById('start-order-btn');
             
             if (modal.style.display === 'flex') {
                 modal.style.display = 'none';
+                // Сбрасываем форму при закрытии
+                orderForm.style.display = 'none';
+                startBtn.style.display = 'block';
             } else {
                 modal.style.display = 'flex';
-                // Рендер корзины
                 if (cart.length === 0) {
                     itemsDiv.innerHTML = '<p>Корзина пуста</p>';
+                    startBtn.style.display = 'none';
                 } else {
                     itemsDiv.innerHTML = cart.map(item => `
                         <div class="cart-item">
@@ -129,11 +143,70 @@
                             <span>${item.price.toLocaleString()} ₽</span>
                         </div>
                     `).join('');
+                    startBtn.style.display = 'block';
                 }
             }
         }
 
-        // Инициализация
+        function showOrderForm() {
+            document.getElementById('start-order-btn').style.display = 'none';
+            document.getElementById('order-form').style.display = 'block';
+        }
+
+        async function sendOrder() {
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            const address = document.getElementById('customer-address').value;
+
+            if (!name || !phone || !address) {
+                alert("Пожалуйста, заполните все поля!");
+                return;
+            }
+
+            let text = `🚀 *Новый заказ в SPLITOV 774!*\n\n`;
+            text += `👤 *Имя:* ${name}\n`;
+            text += `📞 *Телефон:* ${phone}\n`;
+            text += `📍 *Адрес:* ${address}\n\n`;
+            text += `📦 *Товары:*\n`;
+            
+            let total = 0;
+            cart.forEach(item => {
+                text += `- ${item.title} (${item.price.toLocaleString()} ₽)\n`;
+                total += item.price;
+            });
+            text += `\n💰 *Итого:* ${total.toLocaleString()} ₽`;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: text,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                if (response.ok) {
+                    alert("Спасибо! Ваш заказ отправлен. Мы свяжемся с вами для подтверждения.");
+                    cart = [];
+                    updateCartCount();
+                    toggleCart();
+                    // Очистка полей
+                    document.getElementById('customer-name').value = '';
+                    document.getElementById('customer-phone').value = '';
+                    document.getElementById('customer-address').value = '';
+                } else {
+                    alert("Ошибка при отправке заказа. Попробуйте позже.");
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Ошибка сети. Проверьте подключение к интернету.");
+            }
+        }
+
         renderProducts();
     </script>
 </body>
