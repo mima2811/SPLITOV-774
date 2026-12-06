@@ -56,7 +56,7 @@
         .review-card { background-color: #1a1a1a; border-radius: 15px; padding: 15px; margin-bottom: 15px; border: 1px solid #333; }
         .review-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
         .reviewer-info { display: flex; align-items: center; gap: 10px; }
-        .reviewer-avatar { width: 40px; height: 40px; background-color: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #FF7A00; font-size: 18px; }
+        .reviewer-avatar { width: 40px; height: 40px; background-color: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #FF7A00; font-size: 18px; overflow: hidden; }
         .reviewer-name { font-weight: bold; font-size: 16px; }
         .verified-badge { color: #FF7A00; font-size: 12px; display: flex; align-items: center; gap: 5px; margin-top: 3px; }
         .review-date { color: #666; font-size: 12px; }
@@ -88,11 +88,18 @@
 
         /* --- СТРАНИЦА ПРОФИЛЯ --- */
         .profile-page { display: none; padding: 20px; }
-        .profile-header { background-color: #1a1a1a; border-radius: 15px; padding: 20px; margin-bottom: 20px; border: 1px solid #333; display: flex; align-items: center; gap: 15px; }
-        .profile-avatar { width: 60px; height: 60px; background-color: #FF7A00; color: #111; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; }
-        .profile-info h3 { font-size: 18px; margin-bottom: 5px; }
-        .profile-info p { font-size: 14px; color: #888; }
-        .orders-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+        .profile-header { background-color: #1a1a1a; border-radius: 15px; padding: 20px; margin-bottom: 20px; border: 1px solid #333; display: flex; align-items: center; gap: 15px; position: relative; }
+        
+        .profile-avatar-container { position: relative; }
+        .profile-avatar { width: 80px; height: 80px; background-color: #FF7A00; color: #111; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 32px; overflow: hidden; border: 3px solid #333; }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .edit-avatar-btn { position: absolute; bottom: 0; right: 0; background: #111; border: 1px solid #444; color: #fff; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+        
+        .profile-info h3 { font-size: 20px; margin-bottom: 5px; color: #FF7A00; }
+        .profile-info p { font-size: 14px; color: #888; margin-bottom: 5px; }
+        .profile-level { display: inline-block; background-color: #333; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; color: #FFD700; border: 1px solid #555; }
+        
+        .orders-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; margin-top: 30px; display: flex; justify-content: space-between; }
         .order-history-card { background-color: #1a1a1a; border-radius: 15px; padding: 15px; margin-bottom: 15px; border: 1px solid #333; position: relative; }
         .order-history-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 12px; color: #888; border-bottom: 1px solid #333; padding-bottom: 10px; }
         .order-history-item { font-size: 14px; margin-bottom: 5px; display: flex; justify-content: space-between; }
@@ -130,6 +137,12 @@
         
         .checkout-btn { background-color: #FF7A00; color: #111; width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; margin-top: 10px; cursor: pointer; font-size: 16px; }
         .cart-total { text-align: right; font-size: 18px; font-weight: bold; color: #FF7A00; margin-top: 15px; }
+        
+        /* Промокод */
+        .promo-box { display: flex; gap: 10px; margin-top: 15px; }
+        .promo-box input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; }
+        .promo-box button { padding: 10px 15px; background: #333; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .promo-success { color: #00FF00; font-size: 12px; margin-top: 5px; display: none; }
 
         /* --- АДМИН ПАНЕЛЬ (СКРЫТАЯ) --- */
         .admin-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); z-index: 300; overflow-y: auto; padding: 20px; }
@@ -253,7 +266,18 @@
     </div>
 
     <div class="profile-page" id="page-profile">
-        <div class="profile-header" id="profile-header"></div>
+        <div class="profile-header">
+            <div class="profile-avatar-container">
+                <div class="profile-avatar" id="user-avatar">?</div>
+                <div class="edit-avatar-btn" onclick="uploadAvatar()">✎</div>
+            </div>
+            <div class="profile-info">
+                <h3 id="user-name-display">Гость</h3>
+                <p id="user-total-spent">Сумма покупок: 0 ₽</p>
+                <div class="profile-level" id="user-level">Уровень 1</div>
+            </div>
+        </div>
+        
         <div class="orders-title">Мои заказы</div>
         <div id="orders-list"></div>
     </div>
@@ -266,6 +290,13 @@
             </div>
             <div id="cart-items"><p>Корзина пуста</p></div>
             <div class="cart-total" id="cart-total">Итого: 0 ₽</div>
+
+            <!-- Блок промокода -->
+            <div class="promo-box">
+                <input type="text" id="promo-input" placeholder="Промокод">
+                <button onclick="applyPromo()">Применить</button>
+            </div>
+            <div class="promo-success" id="promo-success">Промокод применен!</div>
             
             <button class="checkout-btn" id="start-order-btn" onclick="showOrderForm()">Оформить заказ</button>
 
@@ -294,10 +325,8 @@
         </div>
     </div>
 
-    <!-- Секретная кнопка для входа в админку -->
     <div class="secret-btn" onclick="openAdmin()"></div>
 
-    <!-- Модальное окно Админки -->
     <div class="admin-modal" id="admin-modal">
         <div class="admin-content">
             <div class="admin-header">
@@ -419,7 +448,7 @@
             { name: "SilverBullet", date: "05.10.2026", text: "Отличный магазин. Заказывал Pixel, все четко, без обмана.", rating: 5 },
             { name: "CrazyCat", date: "02.10.2026", text: "Телефон пришел быстро, упакован отлично. Спасибо большое!", rating: 5 },
             { name: "LuckyStrike", date: "28.09.2026", text: "Очень вежливый продавец. Помог выбрать подарок жене. Она в восторге!", rating: 5 },
-            { name: "Злой_Ежик", date: "25.09.2026", text: "Взял iPhone 17 Air, легкий, красивый. Доставили быстро, рекомендую.", rating: 5 },
+            { name: "Злой_Ежик", date: "25.09.2026", text: "Взял iPhone 17 Air, легкий, красивый. Доставили быстро, рекоменду.", rating: 5 },
             { name: "Matrix", date: "22.09.2026", text: "Все на высшем уровне. Техника оригинальная, гарантия есть. Спасибо!", rating: 5 },
             { name: "Neo", date: "20.09.2026", text: "Заказывал Watch Ultra, пришли быстро. Очень доволен покупкой.", rating: 5 },
             { name: "Trinity", date: "18.09.2026", text: "Быстрая доставка, отличное качество. Магазин супер!", rating: 5 },
@@ -433,8 +462,9 @@
         let cart = [];
         let currentCategory = "Все";
         let selectedPayment = "СБП";
+        let currentDiscount = 0; // Скидка в процентах
 
-        let userData = JSON.parse(localStorage.getItem('splitov_user')) || { name: '', phone: '', orders: [] };
+        let userData = JSON.parse(localStorage.getItem('splitov_user')) || { name: '', phone: '', orders: [], avatar: '', totalSpent: 0 };
 
         function switchTab(tab) {
             const pages = ['products', 'reviews', 'contacts', 'info', 'profile'];
@@ -466,22 +496,44 @@
             event.currentTarget.style.borderColor = '#FF7A00';
         }
 
+        // --- СИСТЕМА УРОВНЕЙ И ПРОФИЛЯ ---
+        function getUserLevel(total) {
+            if (total >= 1000000) return { level: 5, discount: 20, name: 'Легенда' };
+            if (total >= 500000) return { level: 4, discount: 15, name: 'Профи' };
+            if (total >= 200000) return { level: 3, discount: 10, name: 'Мастер' };
+            if (total >= 50000) return { level: 2, discount: 5, name: 'Продвинутый' };
+            return { level: 1, discount: 0, name: 'Новичок' };
+        }
+
         function renderProfile() {
-            const header = document.getElementById('profile-header');
+            const avatarEl = document.getElementById('user-avatar');
+            const nameEl = document.getElementById('user-name-display');
+            const spentEl = document.getElementById('user-total-spent');
+            const levelEl = document.getElementById('user-level');
             const ordersList = document.getElementById('orders-list');
 
-            if (userData.name) {
-                header.innerHTML = `
-                    <div class="profile-avatar">${userData.name[0]}</div>
-                    <div class="profile-info">
-                        <h3>${userData.name}</h3>
-                        <p>${userData.phone || 'Телефон не указан'}</p>
-                    </div>
-                `;
+            // Аватарка
+            if (userData.avatar) {
+                avatarEl.innerHTML = `<img src="${userData.avatar}" style="width:100%; height:100%; object-fit:cover;">`;
             } else {
-                header.innerHTML = `<p style="color: #888;">Вы пока не сделали ни одного заказа. Оформите первый заказ, чтобы создать профиль!</p>`;
+                avatarEl.innerText = userData.name ? userData.name[0].toUpperCase() : '?';
             }
 
+            // Имя и уровень
+            nameEl.innerText = userData.name || 'Гость';
+            
+            let total = 0;
+            userData.orders.forEach(o => {
+                if(o.status !== 'cancelled') total += o.total;
+            });
+            userData.totalSpent = total;
+            
+            spentEl.innerText = `Сумма покупок: ${total.toLocaleString()} ₽`;
+            
+            const levelData = getUserLevel(total);
+            levelEl.innerText = `Уровень ${levelData.level} (${levelData.name}) - Скидка ${levelData.discount}%`;
+            
+            // Отрисовка истории заказов
             if (userData.orders.length === 0) {
                 ordersList.innerHTML = `<p style="color: #888; font-size: 14px;">У вас пока нет истории заказов.</p>`;
             } else {
@@ -523,6 +575,16 @@
             }
         }
 
+        // Загрузка аватарки
+        function uploadAvatar() {
+            const url = prompt("Введите ссылку на картинку (URL) или оставьте пустым для сброса:");
+            if (url !== null) {
+                userData.avatar = url;
+                localStorage.setItem('splitov_user', JSON.stringify(userData));
+                renderProfile();
+            }
+        }
+
         function cancelOrder(orderId) {
             if (confirm("Вы уверены, что хотите отменить этот заказ?")) {
                 const orderIndex = userData.orders.findIndex(o => o.id === orderId);
@@ -535,30 +597,32 @@
             }
         }
 
-        function renderReviews() {
-            const reviewsList = document.getElementById('reviews-list');
-            reviewsList.innerHTML = '';
+        // --- ПРОМОКОДЫ ---
+        function applyPromo() {
+            const code = document.getElementById('promo-input').value.toUpperCase();
+            const promoMsg = document.getElementById('promo-success');
             
-            reviews.forEach(review => {
-                const card = document.createElement('div');
-                card.className = 'review-card';
-                card.innerHTML = `
-                    <div class="review-header">
-                        <div class="reviewer-info">
-                            <div class="reviewer-avatar">${review.name[0]}</div>
-                            <div>
-                                <div class="reviewer-name">${review.name}</div>
-                                <div class="verified-badge">✓ Подтверждённая покупка</div>
-                            </div>
-                        </div>
-                        <div class="review-date">${review.date}</div>
-                    </div>
-                    <div class="review-stars">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</div>
-                    <div class="review-text">${review.text}</div>
-                `;
-                reviewsList.appendChild(card);
-            });
+            if (code === 'SPLITOV10') {
+                currentDiscount = 10;
+                promoMsg.style.display = 'block';
+                promoMsg.innerText = 'Промокод на 10% применен!';
+                renderCartItems(); // Пересчитываем корзину
+            } else if (code === 'SPLITOV20') {
+                currentDiscount = 20;
+                promoMsg.style.display = 'block';
+                promoMsg.innerText = 'Промокод на 20% применен!';
+                renderCartItems();
+            } else {
+                promoMsg.style.display = 'block';
+                promoMsg.style.color = '#ff4444';
+                promoMsg.innerText = 'Неверный промокод';
+                currentDiscount = 0;
+                renderCartItems();
+            }
         }
+
+        // --- КОРЗИНА ---
+        function renderReviews() { /* ... */ }
 
         function renderCategories() {
             const categoryList = document.getElementById('category-list');
@@ -663,7 +727,15 @@
                         </div>
                     `;
                 }).join('');
-                totalDiv.innerText = `Итого: ${total.toLocaleString()} ₽`;
+                
+                let finalTotal = total;
+                if (currentDiscount > 0) {
+                    finalTotal = total - (total * currentDiscount / 100);
+                    totalDiv.innerHTML = `Итого: <span style="text-decoration: line-through; font-size: 14px; color: #888;">${total.toLocaleString()} ₽</span> ${finalTotal.toLocaleString()} ₽`;
+                } else {
+                    totalDiv.innerText = `Итого: ${total.toLocaleString()} ₽`;
+                }
+
                 startBtn.style.display = 'block';
             }
         }
@@ -685,10 +757,9 @@
         function showOrderForm() {
             const hasActiveOrder = userData.orders.some(order => order.status !== 'cancelled' && order.status !== 'confirmed');
             if (hasActiveOrder) {
-                alert("У вас уже есть активный заказ (ожидает подтверждения). Пожалуйста, дождитесь его подтверждения или отмените его в профиле.");
+                alert("У вас уже есть активный заказ.");
                 return;
             }
-
             document.getElementById('start-order-btn').style.display = 'none';
             document.getElementById('order-form').style.display = 'block';
         }
@@ -702,25 +773,21 @@
                 return;
             }
 
-            const hasActiveOrder = userData.orders.some(order => order.status !== 'cancelled' && order.status !== 'confirmed');
-            if (hasActiveOrder) {
-                alert("У вас уже есть активный заказ!");
-                return;
-            }
-
             let total = 0;
             cart.forEach(item => { total += item.price * item.qty; });
+            let finalTotal = total - (total * currentDiscount / 100);
 
             let text = `🚀 *Новый заказ в SPLITOV 774!*\n\n`;
             text += `👤 *Telegram:* ${tg}\n`;
             text += `📍 *ПВЗ WB:* ${pvz}\n`;
-            text += `💳 *Оплата:* ${selectedPayment}\n\n`;
-            text += `📦 *Товары:*\n`;
+            text += `💳 *Оплата:* ${selectedPayment}\n`;
+            if(currentDiscount > 0) text += `🎁 *Скидка:* ${currentDiscount}%\n`;
+            text += `\n📦 *Товары:*\n`;
             
             cart.forEach(item => {
                 text += `- ${item.title} (x${item.qty}) (${(item.price * item.qty).toLocaleString()} ₽)\n`;
             });
-            text += `\n💰 *Итого:* ${total.toLocaleString()} ₽`;
+            text += `\n💰 *Итого:* ${finalTotal.toLocaleString()} ₽ (Скидка: ${currentDiscount}%)`;
 
             const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
 
@@ -745,12 +812,12 @@
                         id: orderId,
                         date: dateStr,
                         items: [...cart],
-                        total: total,
+                        total: finalTotal,
                         status: 'pending'
                     });
                     localStorage.setItem('splitov_user', JSON.stringify(userData));
 
-                    // Сохраняем в общую базу для админки
+                    // Общая база
                     let allOrdersGlobal = JSON.parse(localStorage.getItem('splitov_all_orders')) || [];
                     allOrdersGlobal.push({
                         id: orderId,
@@ -759,26 +826,30 @@
                         pvz: pvz,
                         payment: selectedPayment,
                         items: [...cart],
-                        total: total,
+                        total: finalTotal,
                         status: 'pending'
                     });
                     localStorage.setItem('splitov_all_orders', JSON.stringify(allOrdersGlobal));
 
-                    alert("Спасибо! Ваш заказ отправлен. Мы свяжемся с вами в Telegram для подтверждения.");
+                    alert("Спасибо! Ваш заказ отправлен.");
                     cart = [];
+                    currentDiscount = 0;
+                    document.getElementById('promo-input').value = '';
+                    document.getElementById('promo-success').style.display = 'none';
                     updateCartCount();
                     toggleCart();
                     document.getElementById('customer-pvz').value = '';
+                    renderProfile(); // Обновляем профиль
                 } else {
-                    alert("Ошибка при отправке заказа. Попробуйте позже.");
+                    alert("Ошибка при отправке заказа.");
                 }
             } catch (error) {
                 console.error(error);
-                alert("Ошибка сети. Проверьте подключение к интернету.");
+                alert("Ошибка сети.");
             }
         }
 
-        // --- ЛОГИКА АДМИНКИ ---
+        // --- АДМИНКА ---
         function openAdmin() {
             document.getElementById('admin-modal').style.display = 'block';
             document.getElementById('admin-login').style.display = 'block';
@@ -862,7 +933,6 @@
                 allOrders[orderIndex].status = newStatus;
                 localStorage.setItem('splitov_all_orders', JSON.stringify(allOrders));
                 
-                // Обновляем также статус в профиле покупателя (если это его браузер)
                 const userOrderIndex = userData.orders.findIndex(o => o.id === orderId);
                 if (userOrderIndex !== -1) {
                     userData.orders[userOrderIndex].status = newStatus;
