@@ -124,10 +124,7 @@
 
         <button class="write-review-btn" onclick="alert('Функция написания отзыва появится в следующем обновлении!')">✎ Оставить отзыв</button>
 
-        <!-- Блок с 10 отзывами -->
-        <div id="reviews-list">
-            <!-- Отзывы будут здесь (генерируются скриптом) -->
-        </div>
+        <div id="reviews-list"></div>
     </div>
 
     <!-- Корзина -->
@@ -151,11 +148,9 @@
     </div>
 
     <script>
-        // --- НАСТРОЙКИ БОТА ---
         const TELEGRAM_TOKEN = '9129683771:AAEzwR7KwIXgANZgUXHlGwH24anwpHTWySs';
         const TELEGRAM_CHAT_ID = '8534599278';
 
-        // --- БАЗА КАРТИНОК ---
         const images = {
             iphoneWhite: "https://upload.wikimedia.org/wikipedia/commons/8/8f/White_iPhone_17.jpg",
             iphoneBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mist_Blue_iPhone_17.jpg/1920px-Mist_Blue_iPhone_17.jpg",
@@ -223,7 +218,6 @@
             { id: 40, title: "iPad Pro 11 M5", price: 70000, oldPrice: 90000, category: "iPad", image: images.ipad }
         ];
 
-        // --- 10 ОТЗЫВОВ ---
         const reviews = [
             { name: "Александр", date: "05.12.2026", text: "Заказывал iPhone 17 Pro Max. Пришел быстро, все оригинальное, упаковка не вскрыта. Очень доволен!", rating: 5 },
             { name: "Мария", date: "04.12.2026", text: "Спасибо за Samsung S26 Ultra! Телефон просто огонь, камера супер. Доставка порадовала.", rating: 5 },
@@ -256,11 +250,10 @@
                 pageReviews.style.display = 'block';
                 tabProductsBtn.classList.remove('active');
                 tabReviewsBtn.classList.add('active');
-                renderReviews(); // Отрисовываем отзывы при переходе
+                renderReviews();
             }
         }
 
-        // Отрисовка отзывов
         function renderReviews() {
             const reviewsList = document.getElementById('reviews-list');
             reviewsList.innerHTML = '';
@@ -359,4 +352,15 @@
                     startBtn.style.display = 'none';
                 } else {
                     itemsDiv.innerHTML = cart.map(item => `
-                        <div class="cart-item
+                        <div class="cart-item">
+                            <span>${item.title}</span>
+                            <span>${item.price.toLocaleString()} ₽</span>
+                        </div>
+                    `).join('');
+                    startBtn.style.display = 'block';
+                }
+            }
+        }
+
+        function showOrderForm() {
+            document.getElementById('start-order-btn').
