@@ -14,8 +14,8 @@
         .cart-btn { background-color: #FF7A00; color: #111; border: none; padding: 10px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 16px; }
         
         /* Навигация (вкладки) */
-        .nav-tabs { display: flex; background-color: #1a1a1a; border-bottom: 1px solid #333; position: sticky; top: 65px; z-index: 99; }
-        .nav-btn { flex: 1; padding: 15px; background: none; border: none; color: #888; font-size: 16px; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s; }
+        .nav-tabs { display: flex; background-color: #1a1a1a; border-bottom: 1px solid #333; position: sticky; top: 65px; z-index: 99; overflow-x: auto; }
+        .nav-btn { flex: 1; padding: 15px 10px; background: none; border: none; color: #888; font-size: 14px; font-weight: bold; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s; white-space: nowrap; }
         .nav-btn.active { color: #FF7A00; border-bottom-color: #FF7A00; background-color: #222; }
 
         /* Категории */
@@ -63,6 +63,29 @@
         .review-stars { color: #FF7A00; font-size: 14px; margin-bottom: 10px; }
         .review-text { font-size: 14px; line-height: 1.5; color: #ddd; }
 
+        /* --- СТРАНИЦА КОНТАКТОВ --- */
+        .contacts-page { display: none; padding: 20px; }
+        .contacts-page h2 { margin-bottom: 20px; }
+        .contact-card { background-color: #1a1a1a; border-radius: 15px; padding: 20px; margin-bottom: 15px; border: 1px solid #333; display: flex; align-items: center; gap: 15px; text-decoration: none; color: #fff; transition: 0.3s; }
+        .contact-card:active { background-color: #222; transform: scale(0.99); }
+        .contact-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .icon-tg { background-color: #2AABEE; color: #fff; }
+        .icon-mail { background-color: #FF7A00; color: #111; }
+        .contact-info h3 { font-size: 16px; margin-bottom: 5px; }
+        .contact-info p { font-size: 14px; color: #888; }
+
+        /* --- СТРАНИЦА ИНФО (FAQ) --- */
+        .info-page { display: none; padding: 20px; }
+        .info-page h2 { margin-bottom: 5px; }
+        .info-subtitle { color: #888; font-size: 14px; margin-bottom: 20px; }
+        
+        .faq-item { background-color: #1a1a1a; border-radius: 15px; margin-bottom: 10px; border: 1px solid #333; overflow: hidden; }
+        .faq-question { padding: 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: bold; font-size: 15px; line-height: 1.4; }
+        .faq-icon { width: 30px; height: 30px; background-color: rgba(255, 122, 0, 0.15); color: #FF7A00; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; margin-left: 10px; }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease-out; color: #aaa; font-size: 14px; line-height: 1.5; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 20px 20px 20px; }
+        .faq-item.active .faq-icon { background-color: #FF7A00; color: #111; transform: rotate(180deg); }
+
         /* Корзина (модальное окно) */
         .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; }
         .cart-content { background-color: #1a1a1a; width: 90%; max-width: 400px; border-radius: 15px; padding: 20px; max-height: 80vh; overflow-y: auto; border: 1px solid #333333; }
@@ -87,6 +110,8 @@
     <div class="nav-tabs">
         <button class="nav-btn active" id="tab-products" onclick="switchTab('products')">Товары</button>
         <button class="nav-btn" id="tab-reviews" onclick="switchTab('reviews')">Отзывы</button>
+        <button class="nav-btn" id="tab-contacts" onclick="switchTab('contacts')">Связь</button>
+        <button class="nav-btn" id="tab-info" onclick="switchTab('info')">Инфо</button>
     </div>
 
     <!-- Страница Товаров -->
@@ -125,6 +150,102 @@
         <button class="write-review-btn" onclick="alert('Функция написания отзыва появится в следующем обновлении!')">✎ Оставить отзыв</button>
 
         <div id="reviews-list"></div>
+    </div>
+
+    <!-- Страница Контактов -->
+    <div class="contacts-page" id="page-contacts">
+        <h2>Обратная связь</h2>
+        <p style="color: #888; margin-bottom: 20px; font-size: 14px;">Мы всегда на связи. Выберите удобный способ:</p>
+        
+        <a href="https://t.me/splitov774" target="_blank" class="contact-card">
+            <div class="contact-icon icon-tg">✈️</div>
+            <div class="contact-info">
+                <h3>Telegram (Личные сообщения)</h3>
+                <p>@splitov774</p>
+            </div>
+        </a>
+
+        <a href="https://t.me/SPLITOVWB774" target="_blank" class="contact-card">
+            <div class="contact-icon icon-tg">📢</div>
+            <div class="contact-info">
+                <h3>Telegram-канал</h3>
+                <p>Новости и акции магазина</p>
+            </div>
+        </a>
+
+        <a href="mailto:mikhocmidhampv@outlook.com" class="contact-card">
+            <div class="contact-icon icon-mail">✉️</div>
+            <div class="contact-info">
+                <h3>Электронная почта</h3>
+                <p>mikhocmidhampv@outlook.com</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Страница Информации (FAQ) -->
+    <div class="info-page" id="page-info">
+        <h2>Информация</h2>
+        <p class="info-subtitle">Часто задаваемые вопросы</p>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Не чернуха ли это?</span>
+                <div class="faq-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+                <p>Нет, мы работаем только с проверенными поставщиками и оригинальной техникой. Все товары проходят проверку перед отправкой.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Что будет, если я оформлю заказ через ваше приложение? Я несу ответственность?</span>
+                <div class="faq-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+                <p>Вы несете ответственность только за оплату и получение товара. Мы берем на себя все риски по доставке и качеству. Если что-то пойдет не так — мы решим вопрос в вашу пользу.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Могут ли заблокировать телефон, купленный в сплит по IMEI?</span>
+                <div class="faq-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+                <p>Нет, мы предоставляем официальные устройства с чистым IMEI. Блокировка возможна только в случае мошеннических действий со стороны покупателя, но мы работаем честно и гарантируем безопасность.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Что делать, если придёт повреждённый или неисправный товар?</span>
+                <div class="faq-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+                <p>Свяжитесь с нами в Telegram или по почте в течение 24 часов после получения. Мы заменим товар на новый или вернем деньги.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Как вернуть товар, если нашли брак или пришло не то?</span>
+                <div class="faq-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+                <p>Напишите нам, приложите фото/видео проблемы. Мы оформим возврат и отправим вам новый товар или вернем средства.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Куда и когда вернуться деньги за возврат?</span>
+                <div class="faq-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+                <p>Деньги возвращаются на ту же карту или счет, с которого была произведена оплата, в течение 3-5 рабочих дней после одобрения возврата.</p>
+            </div>
+        </div>
     </div>
 
     <!-- Корзина -->
@@ -234,24 +355,29 @@
         let cart = [];
         let currentCategory = "Все";
 
+        // Переключение вкладок
         function switchTab(tab) {
-            const pageProducts = document.getElementById('page-products');
-            const pageReviews = document.getElementById('page-reviews');
-            const tabProductsBtn = document.getElementById('tab-products');
-            const tabReviewsBtn = document.getElementById('tab-reviews');
+            const pages = ['products', 'reviews', 'contacts', 'info'];
+            pages.forEach(p => {
+                const pageEl = document.getElementById(`page-${p}`);
+                const tabEl = document.getElementById(`tab-${p}`);
+                if (pageEl && tabEl) {
+                    if (p === tab) {
+                        pageEl.style.display = (p === 'products') ? 'block' : 'block';
+                        tabEl.classList.add('active');
+                    } else {
+                        pageEl.style.display = 'none';
+                        tabEl.classList.remove('active');
+                    }
+                }
+            });
 
-            if (tab === 'products') {
-                pageProducts.style.display = 'block';
-                pageReviews.style.display = 'none';
-                tabProductsBtn.classList.add('active');
-                tabReviewsBtn.classList.remove('active');
-            } else {
-                pageProducts.style.display = 'none';
-                pageReviews.style.display = 'block';
-                tabProductsBtn.classList.remove('active');
-                tabReviewsBtn.classList.add('active');
-                renderReviews();
-            }
+            if (tab === 'reviews') renderReviews();
+        }
+
+        // Аккордеон для FAQ
+        function toggleFaq(element) {
+            element.classList.toggle('active');
         }
 
         function renderReviews() {
