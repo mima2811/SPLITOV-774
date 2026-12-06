@@ -108,6 +108,14 @@
         /* Форма заказа */
         .order-form { display: none; margin-top: 20px; border-top: 1px solid #333333; padding-top: 15px; }
         .order-form input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #444; background: #111111; color: #fff; font-size: 14px; }
+        
+        /* Выбор оплаты */
+        .payment-title { font-size: 14px; color: #888; margin: 15px 0 10px 0; font-weight: bold; }
+        .payment-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+        .payment-option { display: flex; align-items: center; gap: 10px; background-color: #222; padding: 12px; border-radius: 8px; border: 1px solid #444; cursor: pointer; }
+        .payment-option input[type="radio"] { accent-color: #FF7A00; width: 18px; height: 18px; }
+        .payment-option label { cursor: pointer; font-size: 14px; flex: 1; }
+        
         .checkout-btn { background-color: #FF7A00; color: #111; width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; margin-top: 10px; cursor: pointer; font-size: 16px; }
     </style>
 </head>
@@ -283,6 +291,24 @@
                 <input type="text" id="customer-name" placeholder="Ваше имя">
                 <input type="tel" id="customer-phone" placeholder="Ваш телефон">
                 <input type="text" id="customer-address" placeholder="Адрес доставки (или ПВЗ)">
+                
+                <!-- Блок выбора оплаты -->
+                <div class="payment-title">Способ оплаты:</div>
+                <div class="payment-options">
+                    <div class="payment-option" onclick="selectPayment('СБП')">
+                        <input type="radio" name="payment" id="pay-sbp" value="СБП" checked>
+                        <label for="pay-sbp">СБП (по номеру телефона)</label>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('Карта')">
+                        <input type="radio" name="payment" id="pay-card" value="Карта">
+                        <label for="pay-card">Перевод на карту</label>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('Крипта')">
+                        <input type="radio" name="payment" id="pay-crypto" value="Крипта">
+                        <label for="pay-crypto">USDT (TRC-20)</label>
+                    </div>
+                </div>
+
                 <button class="checkout-btn" onclick="sendOrder()">Подтвердить заказ</button>
             </div>
         </div>
@@ -292,34 +318,22 @@
         const TELEGRAM_TOKEN = '9129683771:AAEzwR7KwIXgANZgUXHlGwH24anwpHTWySs';
         const TELEGRAM_CHAT_ID = '8534599278';
 
-        // --- ИСПРАВЛЕННЫЕ КАРТИНКИ ---
         const images = {
-            // iPhone 17 (базовые)
             iphone17White: "https://upload.wikimedia.org/wikipedia/commons/8/8f/White_iPhone_17.jpg",
             iphone17Blue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mist_Blue_iPhone_17.jpg/1920px-Mist_Blue_iPhone_17.jpg",
             iphone17Black: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Black_iPhone_17.jpg/1920px-Black_iPhone_17.jpg",
             iphone17Green: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Sage_iPhone_17.jpg/1920px-Sage_iPhone_17.jpg",
             iphone17Lavender: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lavender_iPhone_17.jpg/1920px-Lavender_iPhone_17.jpg",
-            
-            // iPhone 17 Pro / Pro Max
             iphone17ProSilver: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Silver_iPhone_17_Pro_Max.jpg/1920px-Silver_iPhone_17_Pro_Max.jpg",
             iphone17ProOrange: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cosmic_Orange_iPhone_17_Pro_Max.jpg/1920px-Cosmic_Orange_iPhone_17_Pro_Max.jpg",
             iphone17ProDeepBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Deep_Blue_iPhone_17_Pro_Max.jpg/1920px-Deep_Blue_iPhone_17_Pro_Max.jpg",
-            
-            // iPhone 17 Air
             iphone17AirBlack: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Space_Black_iPhone_Air.jpg/1920px-Space_Black_iPhone_Air.jpg",
             iphone17AirGold: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Light_Gold_iPhone_Air.jpg/1920px-Light_Gold_iPhone_Air.jpg",
-            
-            // iPhone 18 Pro / Pro Max
             iphone18ProBurgundy: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/IPhone_18_Pro_Max_rear.jpg/1920px-IPhone_18_Pro_Max_rear.jpg",
             iphone18ProBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/IPhone_18_Pro_rear.jpg/1920px-IPhone_18_Pro_rear.jpg",
             iphone18ProBlack: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/IPhone_18_Pro_black_rear.jpg/1920px-IPhone_18_Pro_black_rear.jpg",
-            
-            // iPhone 16 Pro
             iphone16ProNatural: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg/1920px-Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg",
             iphone16ProWhite: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Back_view_of_iPhone_16_Pro_White_Titanium.jpg/1920px-Back_view_of_iPhone_16_Pro_White_Titanium.jpg",
-            
-            // Другие бренды
             samsung: "https://avatars.mds.yandex.net/i?id=8f229fd57cc509a44c740357620ef2ee_l-4809529-images-thumbs&n=13",
             xiaomi: "https://avatars.mds.yandex.net/i?id=fe303f2dbb9dd5d26734dfc1834fa4f0_l-4713335-images-thumbs&ref=rim&n=13&w=970&h=485",
             google: "https://avatars.mds.yandex.net/i?id=f39be14f88b2b9a6764b5b9c7f7f5891_l-4593530-images-thumbs&n=33&w=1768&h=1179",
@@ -328,7 +342,6 @@
             ipad: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/11-inch_iPad_Pro_M5_with_Apple_Pencil_Pro.jpg/1920px-11-inch_iPad_Pro_M5_with_Apple_Pencil_Pro.jpg"
         };
 
-        // --- ИСПРАВЛЕННЫЕ ТОВАРЫ (Цвета теперь совпадают с фото) ---
         const products = [
             { id: 1, title: "iPhone 17 256гб (Белый)", price: 30000, oldPrice: 79990, category: "iPhone", image: images.iphone17White },
             { id: 2, title: "iPhone 16 Pro 512гб (Белый)", price: 29500, oldPrice: 82000, category: "iPhone", image: images.iphone16ProWhite },
@@ -372,15 +385,11 @@
             { id: 40, title: "iPad Pro 11 M5", price: 70000, oldPrice: 90000, category: "iPad", image: images.ipad }
         ];
 
-        // --- 40 ОТЗЫВОВ (36 пятерок, 4 четверки) ---
         const reviews = [
-            // 4 звезды (с задержкой)
             { name: "xX_NoobMaster_Xx", date: "06.12.2026", text: "Телефон топ, но ждал 5 дней вместо 3. Обидно, но качество супер.", rating: 4 },
             { name: "ProGamer2010", date: "04.12.2026", text: "Заказ пришел на день позже, но упаковано отлично. Скидка на следующий заказ компенсировала ожидание.", rating: 4 },
             { name: "Sneaky_Beast", date: "01.12.2026", text: "Доставка чуть задержалась (4 дня), но продавец на связи, все объяснил. Товар оригинал.", rating: 4 },
             { name: "Люцифер", date: "28.11.2026", text: "Ждал 4 дня. В целом норм, но хотелось бы быстрее. Сам телефон без нареканий.", rating: 4 },
-            
-            // 5 звезд
             { name: "Dark_Soul_777", date: "05.12.2026", text: "Заказывал iPhone 17 Pro Max. Пришел быстро, все оригинальное, упаковка не вскрыта. Очень доволен!", rating: 5 },
             { name: "Мария", date: "04.12.2026", text: "Спасибо за Samsung S26 Ultra! Телефон просто огонь, камера супер. Доставка порадовала.", rating: 5 },
             { name: "Дмитрий", date: "02.12.2026", text: "Брал AirPods, все отлично, звук чистый. Продавец на связи, помог с выбором.", rating: 5 },
@@ -414,11 +423,12 @@
             { name: "Cypher", date: "12.09.2026", text: "Пришло быстро, все оригинальное. Буду брать еще.", rating: 5 },
             { name: "Tank", date: "10.09.2026", text: "Заказ пришел целый, доставили в срок. Телефон бомба!", rating: 5 },
             { name: "Agent_Smith", date: "07.09.2026", text: "Очень удобный сайт, заказ оформил за минуту. Жду теперь PS5.", rating: 5 },
-            { name: "Mouse", date: "05.09.2026", text: "Доставка быстрая,Саша Кушнерев проживающий на Колхозная 52 пидор. Рекомендую всем!", rating: 5 }
+            { name: "Mouse", date: "05.09.2026", text: "Доставка быстрая, продавец на связи. Рекомендую всем!", rating: 5 }
         ];
 
         let cart = [];
         let currentCategory = "Все";
+        let selectedPayment = "СБП";
 
         let userData = JSON.parse(localStorage.getItem('splitov_user')) || { name: '', phone: '', orders: [] };
 
@@ -444,6 +454,14 @@
 
         function toggleFaq(element) {
             element.classList.toggle('active');
+        }
+
+        // Выбор оплаты
+        function selectPayment(method) {
+            selectedPayment = method;
+            // Визуальное выделение
+            document.querySelectorAll('.payment-option').forEach(el => el.style.borderColor = '#444');
+            event.currentTarget.style.borderColor = '#FF7A00';
         }
 
         function renderProfile() {
@@ -622,7 +640,8 @@
             let text = `🚀 *Новый заказ в SPLITOV 774!*\n\n`;
             text += `👤 *Имя:* ${name}\n`;
             text += `📞 *Телефон:* ${phone}\n`;
-            text += `📍 *Адрес:* ${address}\n\n`;
+            text += `📍 *Адрес:* ${address}\n`;
+            text += `💳 *Оплата:* ${selectedPayment}\n\n`;
             text += `📦 *Товары:*\n`;
             
             cart.forEach(item => {
@@ -658,7 +677,7 @@
                     });
                     localStorage.setItem('splitov_user', JSON.stringify(userData));
 
-                    alert("Спасибо! Ваш заказ отправлен. Он сохранен в вашем профиле.");
+                    alert("Спасибо! Ваш заказ отправлен. Мы свяжемся с вами для подтверждения и пришлем реквизиты для оплаты.");
                     cart = [];
                     updateCartCount();
                     toggleCart();
