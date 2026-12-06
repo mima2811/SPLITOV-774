@@ -5,47 +5,136 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SPLITOV 774 - Электроника</title>
     <style>
-        body {
-            background-color: #111111;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .container {
-            text-align: center;
-            padding: 20px;
-        }
-        h1 {
-            color: #FF7A00;
-            font-size: 36px;
-            margin-bottom: 10px;
-        }
-        p {
-            color: #aaaaaa;
-            font-size: 18px;
-        }
-        .badge {
-            background-color: #FF7A00;
-            color: #111111;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            display: inline-block;
-            margin-top: 20px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #111111; color: #ffffff; font-family: Arial, sans-serif; }
+        
+        /* Шапка */
+        header { background-color: #1a1a1a; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #FF7A00; position: sticky; top: 0; z-index: 100; }
+        .logo { color: #FF7A00; font-size: 24px; font-weight: bold; text-decoration: none; }
+        .cart-btn { background-color: #FF7A00; color: #111; border: none; padding: 10px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        
+        /* Категории */
+        .categories { display: flex; overflow-x: auto; padding: 15px; gap: 10px; background-color: #1a1a1a; }
+        .category-btn { background-color: #333; color: #fff; border: none; padding: 8px 16px; border-radius: 20px; white-space: nowrap; cursor: pointer; }
+        .category-btn.active { background-color: #FF7A00; color: #111; }
+        
+        /* Сетка товаров */
+        .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 20px; }
+        .product-card { background-color: #1a1a1a; border-radius: 10px; padding: 15px; text-align: center; border: 1px solid #333; }
+        .product-image { width: 100%; height: 120px; background-color: #333; border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 12px; }
+        .product-title { font-size: 16px; margin-bottom: 5px; }
+        .product-price { color: #FF7A00; font-weight: bold; margin-bottom: 10px; }
+        .add-to-cart { background-color: #FF7A00; color: #111; border: none; padding: 8px; border-radius: 5px; width: 100%; cursor: pointer; font-weight: bold; }
+        
+        /* Корзина (модальное окно) */
+        .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; }
+        .cart-content { background-color: #222; width: 90%; max-width: 400px; border-radius: 10px; padding: 20px; max-height: 80vh; overflow-y: auto; }
+        .cart-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .close-cart { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .checkout-btn { background-color: #FF7A00; color: #111; width: 100%; padding: 15px; border: none; border-radius: 5px; font-weight: bold; margin-top: 20px; cursor: pointer; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>SPLITOV 774</h1>
-        <p>Магазин электроники премиум-класса</p>
-        <p>iPhone | Android | Apple Watch | iPad | PlayStation | AirPods</p>
-        <div class="badge">Сайт находится в разработке</div>
+
+    <header>
+        <a href="#" class="logo">SPLITOV 774</a>
+        <button class="cart-btn" onclick="toggleCart()">Корзина (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <div class="categories">
+        <button class="category-btn active">Все</button>
+        <button class="category-btn">iPhone</button>
+        <button class="category-btn">Android</button>
+        <button class="category-btn">Apple Watch</button>
+        <button class="category-btn">iPad</button>
+        <button class="category-btn">PlayStation</button>
+        <button class="category-btn">AirPods</button>
     </div>
+
+    <div class="products" id="product-list">
+        <!-- Товары будут здесь -->
+    </div>
+
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Ваша корзина</h2>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items">
+                <p>Корзина пуста</p>
+            </div>
+            <button class="checkout-btn" onclick="alert('Функция оформления заказа появится на следующем шаге!')">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script>
+        // Тестовые данные (потом заменим на реальные)
+        const products = [
+            { id: 1, title: "iPhone 15 Pro", price: 100000, category: "iPhone" },
+            { id: 2, title: "Samsung S24", price: 80000, category: "Android" },
+            { id: 3, title: "PlayStation 5", price: 60000, category: "PlayStation" },
+            { id: 4, title: "AirPods Pro 2", price: 20000, category: "AirPods" },
+            { id: 5, title: "Apple Watch 9", price: 40000, category: "Apple Watch" },
+            { id: 6, title: "iPad Air", price: 55000, category: "iPad" }
+        ];
+
+        let cart = [];
+
+        // Отображение товаров
+        const productList = document.getElementById('product-list');
+        
+        function renderProducts() {
+            productList.innerHTML = '';
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">Фото товара</div>
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-price">${product.price.toLocaleString()} ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(${product.id})">В корзину</button>
+                `;
+                productList.appendChild(card);
+            });
+        }
+
+        // Логика корзины
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            const itemsDiv = document.getElementById('cart-items');
+            
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+                // Рендер корзины
+                if (cart.length === 0) {
+                    itemsDiv.innerHTML = '<p>Корзина пуста</p>';
+                } else {
+                    itemsDiv.innerHTML = cart.map(item => `
+                        <div class="cart-item">
+                            <span>${item.title}</span>
+                            <span>${item.price.toLocaleString()} ₽</span>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        // Инициализация
+        renderProducts();
+    </script>
 </body>
 </html>
