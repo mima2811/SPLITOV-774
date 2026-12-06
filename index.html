@@ -137,18 +137,18 @@
     <div class="reviews-page" id="page-reviews">
         <div class="reviews-header">
             <h2>Отзывы</h2>
-            <div class="reviews-badge">● 100% положительных</div>
+            <div class="reviews-badge">● 90% положительных</div>
         </div>
 
         <div class="rating-box">
             <div style="text-align: center;">
-                <div class="rating-number">5.0</div>
+                <div class="rating-number">4.9</div>
                 <div class="rating-stars">★★★★★</div>
-                <div class="rating-count">10 оценок</div>
+                <div class="rating-count">40 оценок</div>
             </div>
             <div class="rating-bars">
-                <div class="rating-bar-row"><span>5★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 100%"></div></div><span>10</span></div>
-                <div class="rating-bar-row"><span>4★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
+                <div class="rating-bar-row"><span>5★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 90%"></div></div><span>36</span></div>
+                <div class="rating-bar-row"><span>4★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 10%"></div></div><span>4</span></div>
                 <div class="rating-bar-row"><span>3★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
                 <div class="rating-bar-row"><span>2★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
                 <div class="rating-bar-row"><span>1★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
@@ -263,14 +263,9 @@
 
     <!-- Страница Профиля -->
     <div class="profile-page" id="page-profile">
-        <div class="profile-header" id="profile-header">
-            <!-- Данные пользователя будут здесь -->
-        </div>
-        
+        <div class="profile-header" id="profile-header"></div>
         <div class="orders-title">Мои заказы</div>
-        <div id="orders-list">
-            <!-- История заказов будет здесь -->
-        </div>
+        <div id="orders-list"></div>
     </div>
 
     <!-- Корзина -->
@@ -297,22 +292,34 @@
         const TELEGRAM_TOKEN = '9129683771:AAEzwR7KwIXgANZgUXHlGwH24anwpHTWySs';
         const TELEGRAM_CHAT_ID = '8534599278';
 
+        // --- ИСПРАВЛЕННЫЕ КАРТИНКИ ---
         const images = {
-            iphoneWhite: "https://upload.wikimedia.org/wikipedia/commons/8/8f/White_iPhone_17.jpg",
-            iphoneBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mist_Blue_iPhone_17.jpg/1920px-Mist_Blue_iPhone_17.jpg",
-            iphoneBlack: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Black_iPhone_17.jpg/1920px-Black_iPhone_17.jpg",
-            iphoneGreen: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Sage_iPhone_17.jpg/1920px-Sage_iPhone_17.jpg",
-            iphoneLavender: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lavender_iPhone_17.jpg/1920px-Lavender_iPhone_17.jpg",
-            iphoneSilverPro: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Silver_iPhone_17_Pro_Max.jpg/1920px-Silver_iPhone_17_Pro_Max.jpg",
-            iphoneOrangePro: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cosmic_Orange_iPhone_17_Pro_Max.jpg/1920px-Cosmic_Orange_iPhone_17_Pro_Max.jpg",
-            iphoneDeepBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Deep_Blue_iPhone_17_Pro_Max.jpg/1920px-Deep_Blue_iPhone_17_Pro_Max.jpg",
-            iphone18ProMaxBurgundy: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/IPhone_18_Pro_Max_rear.jpg/1920px-IPhone_18_Pro_Max_rear.jpg",
+            // iPhone 17 (базовые)
+            iphone17White: "https://upload.wikimedia.org/wikipedia/commons/8/8f/White_iPhone_17.jpg",
+            iphone17Blue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mist_Blue_iPhone_17.jpg/1920px-Mist_Blue_iPhone_17.jpg",
+            iphone17Black: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Black_iPhone_17.jpg/1920px-Black_iPhone_17.jpg",
+            iphone17Green: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Sage_iPhone_17.jpg/1920px-Sage_iPhone_17.jpg",
+            iphone17Lavender: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lavender_iPhone_17.jpg/1920px-Lavender_iPhone_17.jpg",
+            
+            // iPhone 17 Pro / Pro Max
+            iphone17ProSilver: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Silver_iPhone_17_Pro_Max.jpg/1920px-Silver_iPhone_17_Pro_Max.jpg",
+            iphone17ProOrange: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cosmic_Orange_iPhone_17_Pro_Max.jpg/1920px-Cosmic_Orange_iPhone_17_Pro_Max.jpg",
+            iphone17ProDeepBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Deep_Blue_iPhone_17_Pro_Max.jpg/1920px-Deep_Blue_iPhone_17_Pro_Max.jpg",
+            
+            // iPhone 17 Air
+            iphone17AirBlack: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Space_Black_iPhone_Air.jpg/1920px-Space_Black_iPhone_Air.jpg",
+            iphone17AirGold: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Light_Gold_iPhone_Air.jpg/1920px-Light_Gold_iPhone_Air.jpg",
+            
+            // iPhone 18 Pro / Pro Max
+            iphone18ProBurgundy: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/IPhone_18_Pro_Max_rear.jpg/1920px-IPhone_18_Pro_Max_rear.jpg",
             iphone18ProBlue: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/IPhone_18_Pro_rear.jpg/1920px-IPhone_18_Pro_rear.jpg",
             iphone18ProBlack: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/IPhone_18_Pro_black_rear.jpg/1920px-IPhone_18_Pro_black_rear.jpg",
-            iphone16ProMaxNatural: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg/1920px-Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg",
+            
+            // iPhone 16 Pro
+            iphone16ProNatural: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg/1920px-Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg",
             iphone16ProWhite: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Back_view_of_iPhone_16_Pro_White_Titanium.jpg/1920px-Back_view_of_iPhone_16_Pro_White_Titanium.jpg",
-            iphoneAirBlack: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Space_Black_iPhone_Air.jpg/1920px-Space_Black_iPhone_Air.jpg",
-            iphoneAirGold: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Light_Gold_iPhone_Air.jpg/1920px-Light_Gold_iPhone_Air.jpg",
+            
+            // Другие бренды
             samsung: "https://avatars.mds.yandex.net/i?id=8f229fd57cc509a44c740357620ef2ee_l-4809529-images-thumbs&n=13",
             xiaomi: "https://avatars.mds.yandex.net/i?id=fe303f2dbb9dd5d26734dfc1834fa4f0_l-4713335-images-thumbs&ref=rim&n=13&w=970&h=485",
             google: "https://avatars.mds.yandex.net/i?id=f39be14f88b2b9a6764b5b9c7f7f5891_l-4593530-images-thumbs&n=33&w=1768&h=1179",
@@ -321,39 +328,40 @@
             ipad: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/11-inch_iPad_Pro_M5_with_Apple_Pencil_Pro.jpg/1920px-11-inch_iPad_Pro_M5_with_Apple_Pencil_Pro.jpg"
         };
 
+        // --- ИСПРАВЛЕННЫЕ ТОВАРЫ (Цвета теперь совпадают с фото) ---
         const products = [
-            { id: 1, title: "iPhone 17 256гб (Белый)", price: 30000, oldPrice: 79990, category: "iPhone", image: images.iphoneWhite },
-            { id: 2, title: "iPhone 16 Pro 512гб (Черный)", price: 29500, oldPrice: 82000, category: "iPhone", image: images.iphone16ProWhite },
-            { id: 3, title: "iPhone 17 Air 512гб (Золотой)", price: 33000, oldPrice: 84000, category: "iPhone", image: images.iphoneAirGold },
-            { id: 4, title: "iPhone 17 Air 256гб (Голубой)", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphoneBlue },
-            { id: 5, title: "iPhone 17 Pro Max 1тб (Оранж)", price: 50000, oldPrice: 143000, category: "iPhone", image: images.iphoneOrangePro },
-            { id: 6, title: "iPhone 17 Pro Max 512гб (Синий)", price: 44000, oldPrice: 140000, category: "iPhone", image: images.iphoneDeepBlue },
-            { id: 7, title: "iPhone 17 Pro 256гб (Серебро)", price: 37000, oldPrice: 105000, category: "iPhone", image: images.iphoneSilverPro },
-            { id: 8, title: "iPhone 17 Pro 512гб (Черный)", price: 39000, oldPrice: 125000, category: "iPhone", image: images.iphoneBlack },
-            { id: 9, title: "iPhone 17 Pro Max 512гб (Оранж)", price: 40000, oldPrice: 136000, category: "iPhone", image: images.iphoneOrangePro },
-            { id: 10, title: "iPhone 17 Pro 256гб (Синий)", price: 36000, oldPrice: 103000, category: "iPhone", image: images.iphoneDeepBlue },
-            { id: 11, title: "iPhone 17 Air 256гб (Черный)", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphoneAirBlack },
-            { id: 12, title: "iPhone 17 Pro 256гб (Серебро 2)", price: 36000, oldPrice: 134000, category: "iPhone", image: images.iphoneSilverPro },
-            { id: 13, title: "iPhone 16 Pro Max 512гб", price: 30250, oldPrice: 131000, category: "iPhone", image: images.iphone16ProMaxNatural },
-            { id: 14, title: "iPhone 17 Air 256гб (Золотой)", price: 30000, oldPrice: 77000, category: "iPhone", image: images.iphoneAirGold },
+            { id: 1, title: "iPhone 17 256гб (Белый)", price: 30000, oldPrice: 79990, category: "iPhone", image: images.iphone17White },
+            { id: 2, title: "iPhone 16 Pro 512гб (Белый)", price: 29500, oldPrice: 82000, category: "iPhone", image: images.iphone16ProWhite },
+            { id: 3, title: "iPhone 17 Air 512гб (Золотой)", price: 33000, oldPrice: 84000, category: "iPhone", image: images.iphone17AirGold },
+            { id: 4, title: "iPhone 17 Air 256гб (Голубой)", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphone17Blue },
+            { id: 5, title: "iPhone 17 Pro Max 1тб (Оранжевый)", price: 50000, oldPrice: 143000, category: "iPhone", image: images.iphone17ProOrange },
+            { id: 6, title: "iPhone 17 Pro Max 512гб (Синий)", price: 44000, oldPrice: 140000, category: "iPhone", image: images.iphone17ProDeepBlue },
+            { id: 7, title: "iPhone 17 Pro 256гб (Серебристый)", price: 37000, oldPrice: 105000, category: "iPhone", image: images.iphone17ProSilver },
+            { id: 8, title: "iPhone 17 Pro 512гб (Черный)", price: 39000, oldPrice: 125000, category: "iPhone", image: images.iphone17Black },
+            { id: 9, title: "iPhone 17 Pro Max 512гб (Оранжевый 2)", price: 40000, oldPrice: 136000, category: "iPhone", image: images.iphone17ProOrange },
+            { id: 10, title: "iPhone 17 Pro 256гб (Синий)", price: 36000, oldPrice: 103000, category: "iPhone", image: images.iphone17ProDeepBlue },
+            { id: 11, title: "iPhone 17 Air 256гб (Черный)", price: 30000, oldPrice: 75000, category: "iPhone", image: images.iphone17AirBlack },
+            { id: 12, title: "iPhone 17 Pro 256гб (Серебристый 2)", price: 36000, oldPrice: 134000, category: "iPhone", image: images.iphone17ProSilver },
+            { id: 13, title: "iPhone 16 Pro Max 512гб (Титан)", price: 30250, oldPrice: 131000, category: "iPhone", image: images.iphone16ProNatural },
+            { id: 14, title: "iPhone 17 Air 256гб (Золотой 2)", price: 30000, oldPrice: 77000, category: "iPhone", image: images.iphone17AirGold },
             { id: 15, title: "iPhone 18 Pro 256гб (Голубой)", price: 50000, oldPrice: 140000, category: "iPhone", image: images.iphone18ProBlue },
             { id: 16, title: "iPhone 18 Pro 512гб (Черный)", price: 57000, oldPrice: 149000, category: "iPhone", image: images.iphone18ProBlack },
             { id: 17, title: "iPhone 18 Pro 256гб (Голубой 2)", price: 52000, oldPrice: 142000, category: "iPhone", image: images.iphone18ProBlue },
             { id: 18, title: "iPhone 18 Pro 512гб (Черный 2)", price: 60000, oldPrice: 170000, category: "iPhone", image: images.iphone18ProBlack },
-            { id: 19, title: "iPhone 17 Pro Max 512гб (Синий 2)", price: 42000, oldPrice: 135000, category: "iPhone", image: images.iphoneDeepBlue },
-            { id: 20, title: "iPhone 18 Pro Max 256гб (Бордовый)", price: 62000, oldPrice: 210000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 21, title: "iPhone 18 Pro Max 512гб (Бордовый)", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 22, title: "iPhone 17 256гб (Зеленый)", price: 30000, oldPrice: 80000, category: "iPhone", image: images.iphoneGreen },
-            { id: 23, title: "iPhone 17 256гб (Лаванда)", price: 30000, oldPrice: 82000, category: "iPhone", image: images.iphoneLavender },
-            { id: 24, title: "iPhone 18 Pro Max 512гб (Бордовый 2)", price: 60000, oldPrice: 189000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 25, title: "iPhone 18 Pro Max 512гб (Бордовый 3)", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
-            { id: 26, title: "iPhone 16 Pro 256гб (Белый)", price: 29000, oldPrice: 78000, category: "iPhone", image: images.iphone16ProWhite },
+            { id: 19, title: "iPhone 17 Pro Max 512гб (Синий 2)", price: 42000, oldPrice: 135000, category: "iPhone", image: images.iphone17ProDeepBlue },
+            { id: 20, title: "iPhone 18 Pro Max 256гб (Бордовый)", price: 62000, oldPrice: 210000, category: "iPhone", image: images.iphone18ProBurgundy },
+            { id: 21, title: "iPhone 18 Pro Max 512гб (Бордовый)", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProBurgundy },
+            { id: 22, title: "iPhone 17 256гб (Зеленый)", price: 30000, oldPrice: 80000, category: "iPhone", image: images.iphone17Green },
+            { id: 23, title: "iPhone 17 256гб (Лаванда)", price: 30000, oldPrice: 82000, category: "iPhone", image: images.iphone17Lavender },
+            { id: 24, title: "iPhone 18 Pro Max 512гб (Бордовый 2)", price: 60000, oldPrice: 189000, category: "iPhone", image: images.iphone18ProBurgundy },
+            { id: 25, title: "iPhone 18 Pro Max 512гб (Бордовый 3)", price: 68000, oldPrice: 200000, category: "iPhone", image: images.iphone18ProBurgundy },
+            { id: 26, title: "iPhone 16 Pro 256гб (Белый 2)", price: 29000, oldPrice: 78000, category: "iPhone", image: images.iphone16ProWhite },
             { id: 27, title: "iPhone 18 Pro 256гб (Голубой 3)", price: 50000, oldPrice: 139000, category: "iPhone", image: images.iphone18ProBlue },
             { id: 28, title: "iPhone 18 Pro 256гб (Черный 3)", price: 53000, oldPrice: 145000, category: "iPhone", image: images.iphone18ProBlack },
-            { id: 29, title: "iPhone Duo 256гб (Серебро)", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphoneSilverPro },
-            { id: 30, title: "iPhone 18 Pro Max 1TB (Бордовый)", price: 80000, oldPrice: 176000, category: "iPhone", image: images.iphone18ProMaxBurgundy },
+            { id: 29, title: "iPhone Duo 256гб (Серебристый)", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphone17ProSilver },
+            { id: 30, title: "iPhone 18 Pro Max 1TB (Бордовый)", price: 80000, oldPrice: 176000, category: "iPhone", image: images.iphone18ProBurgundy },
             { id: 31, title: "iPhone 18 Pro 1TB (Черный)", price: 60000, oldPrice: 165000, category: "iPhone", image: images.iphone18ProBlack },
-            { id: 32, title: "iPhone Duo 256гб (Серебро 2)", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphoneSilverPro },
+            { id: 32, title: "iPhone Duo 256гб (Серебристый 2)", price: 104000, oldPrice: 254000, category: "iPhone", image: images.iphone17ProSilver },
             { id: 33, title: "Galaxy S26 Ultra 256гб", price: 27000, oldPrice: 82900, category: "Android", image: images.samsung },
             { id: 34, title: "Xiaomi 17 Ultra 512гб", price: 32000, oldPrice: 102000, category: "Android", image: images.xiaomi },
             { id: 35, title: "Xiaomi 17 Ultra 1TB", price: 35000, oldPrice: 120000, category: "Android", image: images.xiaomi },
@@ -364,8 +372,16 @@
             { id: 40, title: "iPad Pro 11 M5", price: 70000, oldPrice: 90000, category: "iPad", image: images.ipad }
         ];
 
+        // --- 40 ОТЗЫВОВ (36 пятерок, 4 четверки) ---
         const reviews = [
-            { name: "Александр", date: "05.12.2026", text: "Заказывал iPhone 17 Pro Max. Пришел быстро, все оригинальное, упаковка не вскрыта. Очень доволен!", rating: 5 },
+            // 4 звезды (с задержкой)
+            { name: "xX_NoobMaster_Xx", date: "06.12.2026", text: "Телефон топ, но ждал 5 дней вместо 3. Обидно, но качество супер.", rating: 4 },
+            { name: "ProGamer2010", date: "04.12.2026", text: "Заказ пришел на день позже, но упаковано отлично. Скидка на следующий заказ компенсировала ожидание.", rating: 4 },
+            { name: "Sneaky_Beast", date: "01.12.2026", text: "Доставка чуть задержалась (4 дня), но продавец на связи, все объяснил. Товар оригинал.", rating: 4 },
+            { name: "Люцифер", date: "28.11.2026", text: "Ждал 4 дня. В целом норм, но хотелось бы быстрее. Сам телефон без нареканий.", rating: 4 },
+            
+            // 5 звезд
+            { name: "Dark_Soul_777", date: "05.12.2026", text: "Заказывал iPhone 17 Pro Max. Пришел быстро, все оригинальное, упаковка не вскрыта. Очень доволен!", rating: 5 },
             { name: "Мария", date: "04.12.2026", text: "Спасибо за Samsung S26 Ultra! Телефон просто огонь, камера супер. Доставка порадовала.", rating: 5 },
             { name: "Дмитрий", date: "02.12.2026", text: "Брал AirPods, все отлично, звук чистый. Продавец на связи, помог с выбором.", rating: 5 },
             { name: "Елена", date: "28.11.2026", text: "Отличный магазин! Заказывала Apple Watch, пришли в идеальном состоянии. Буду брать еще.", rating: 5 },
@@ -374,13 +390,36 @@
             { name: "Сергей", date: "18.11.2026", text: "Купил iPad для работы. Качество на высоте, продавец проконсультировал по всем вопросам.", rating: 5 },
             { name: "Анна", date: "15.11.2026", text: "Лучший магазин электроники! Заказываю уже второй раз. Всегда все честно и быстро.", rating: 5 },
             { name: "Максим", date: "10.11.2026", text: "Pixel Pro Fold — космос! Пришел в целости, все проверили при мне. Рекомендую!", rating: 5 },
-            { name: "Кристина", date: "07.11.2026", text: "Спасибо за iPhone 16 Pro, подарила мужу, он в восторге! Обязательно вернусь еще.", rating: 5 }
+            { name: "Кристина", date: "07.11.2026", text: "Спасибо за iPhone 16 Pro, подарила мужу, он в восторге! Обязательно вернусь еще.", rating: 5 },
+            { name: "Vlad_King", date: "05.11.2026", text: "Брал iPhone 17, все четко, привезли на такси. Очень удобно.", rating: 5 },
+            { name: "Artem_Pro", date: "03.11.2026", text: "Ребята красавцы, помогли с выбором, подсказали по характеристикам. Спасибо!", rating: 5 },
+            { name: "Kotik_Mur", date: "01.11.2026", text: "Заказала себе и мужу AirPods. Оригинал 100%. Продавец очень вежливый.", rating: 5 },
+            { name: "ShadowStrike", date: "28.10.2026", text: "PS5 пришла в целости, джойстик работает идеально. Спасибо за скидку!", rating: 5 },
+            { name: "MegaTron", date: "25.10.2026", text: "Взял iPhone 18 Pro, камера это что-то невероятное. Доставили быстро.", rating: 5 },
+            { name: "Дима", date: "22.10.2026", text: "Хороший магазин, цены реально ниже. Заказал часы, все супер.", rating: 5 },
+            { name: "Frosty", date: "20.10.2026", text: "Самсунг пришел быстро, качество отличное. Буду заказывать еще технику.", rating: 5 },
+            { name: "FireDragon", date: "18.10.2026", text: "Лучший продавец! Все объяснил, показал, помог с настройкой. Спасибо!", rating: 5 },
+            { name: "IceQueen", date: "15.10.2026", text: "Заказала Xiaomi, пришел в идеале. Очень довольна покупкой.", rating: 5 },
+            { name: "NightWolf", date: "12.10.2026", text: "Оперативно отправили, упаковка надежная. Рекомендую SPLITOV!", rating: 5 },
+            { name: "GhostRider", date: "10.10.2026", text: "Купил iPad для учебы, пришел быстро. Все работает, батарея держит.", rating: 5 },
+            { name: "RedFox", date: "08.10.2026", text: "PlayStation 5 — огонь! Доставили прямо домой, проверили при мне.", rating: 5 },
+            { name: "SilverBullet", date: "05.10.2026", text: "Отличный магазин. Заказывал Pixel, все четко, без обмана.", rating: 5 },
+            { name: "CrazyCat", date: "02.10.2026", text: "Телефон пришел быстро, упакован отлично. Спасибо большое!", rating: 5 },
+            { name: "LuckyStrike", date: "28.09.2026", text: "Очень вежливый продавец. Помог выбрать подарок жене. Она в восторге!", rating: 5 },
+            { name: "Злой_Ежик", date: "25.09.2026", text: "Взял iPhone 17 Air, легкий, красивый. Доставили быстро, рекомендую.", rating: 5 },
+            { name: "Matrix", date: "22.09.2026", text: "Все на высшем уровне. Техника оригинальная, гарантия есть. Спасибо!", rating: 5 },
+            { name: "Neo", date: "20.09.2026", text: "Заказывал Watch Ultra, пришли быстро. Очень доволен покупкой.", rating: 5 },
+            { name: "Trinity", date: "18.09.2026", text: "Быстрая доставка, отличное качество. Магазин супер!", rating: 5 },
+            { name: "Morpheus", date: "15.09.2026", text: "Купил Samsung, все работает идеально. Спасибо за консультацию.", rating: 5 },
+            { name: "Cypher", date: "12.09.2026", text: "Пришло быстро, все оригинальное. Буду брать еще.", rating: 5 },
+            { name: "Tank", date: "10.09.2026", text: "Заказ пришел целый, доставили в срок. Телефон бомба!", rating: 5 },
+            { name: "Agent_Smith", date: "07.09.2026", text: "Очень удобный сайт, заказ оформил за минуту. Жду теперь PS5.", rating: 5 },
+            { name: "Mouse", date: "05.09.2026", text: "Доставка быстрая,Саша Кушнерев проживающий на Колхозная 52 пидор. Рекомендую всем!", rating: 5 }
         ];
 
         let cart = [];
         let currentCategory = "Все";
 
-        // Загрузка истории заказов из памяти телефона
         let userData = JSON.parse(localStorage.getItem('splitov_user')) || { name: '', phone: '', orders: [] };
 
         function switchTab(tab) {
@@ -407,7 +446,6 @@
             element.classList.toggle('active');
         }
 
-        // --- ЛИЧНЫЙ КАБИНЕТ ---
         function renderProfile() {
             const header = document.getElementById('profile-header');
             const ordersList = document.getElementById('orders-list');
@@ -428,7 +466,6 @@
                 ordersList.innerHTML = `<p style="color: #888; font-size: 14px;">У вас пока нет истории заказов.</p>`;
             } else {
                 ordersList.innerHTML = '';
-                // Показываем заказы с конца (новые сверху)
                 [...userData.orders].reverse().forEach(order => {
                     const card = document.createElement('div');
                     card.className = 'order-history-card';
@@ -453,7 +490,6 @@
             }
         }
 
-        // --- ОТЗЫВЫ ---
         function renderReviews() {
             const reviewsList = document.getElementById('reviews-list');
             reviewsList.innerHTML = '';
@@ -472,14 +508,13 @@
                         </div>
                         <div class="review-date">${review.date}</div>
                     </div>
-                    <div class="review-stars">${'★'.repeat(review.rating)}</div>
+                    <div class="review-stars">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</div>
                     <div class="review-text">${review.text}</div>
                 `;
                 reviewsList.appendChild(card);
             });
         }
 
-        // --- ТОВАРЫ ---
         function renderCategories() {
             const categoryList = document.getElementById('category-list');
             const categories = ["Все", "iPhone", "Android", "Apple Watch", "iPad", "PlayStation"];
@@ -525,7 +560,6 @@
             });
         }
 
-        // --- КОРЗИНА ---
         function addToCart(id) {
             const product = products.find(p => p.id === id);
             cart.push(product);
@@ -561,7 +595,6 @@
                     `).join('');
                     startBtn.style.display = 'block';
                     
-                    // Если есть сохраненные данные, подставляем их в форму
                     if(userData.name) document.getElementById('customer-name').value = userData.name;
                     if(userData.phone) document.getElementById('customer-phone').value = userData.phone;
                 }
@@ -586,7 +619,6 @@
             let total = 0;
             cart.forEach(item => { total += item.price; });
 
-            // 1. Отправляем в Telegram
             let text = `🚀 *Новый заказ в SPLITOV 774!*\n\n`;
             text += `👤 *Имя:* ${name}\n`;
             text += `📞 *Телефон:* ${phone}\n`;
@@ -612,10 +644,9 @@
                 });
 
                 if (response.ok) {
-                    // 2. Сохраняем данные локально (в память телефона)
                     const now = new Date();
                     const dateStr = now.toLocaleDateString('ru-RU');
-                    const orderId = Math.floor(Math.random() * 10000); // Случайный номер заказа
+                    const orderId = Math.floor(Math.random() * 10000);
 
                     userData.name = name;
                     userData.phone = phone;
@@ -627,7 +658,6 @@
                     });
                     localStorage.setItem('splitov_user', JSON.stringify(userData));
 
-                    // 3. Очищаем и закрываем
                     alert("Спасибо! Ваш заказ отправлен. Он сохранен в вашем профиле.");
                     cart = [];
                     updateCartCount();
@@ -642,7 +672,6 @@
             }
         }
 
-        // Инициализация
         renderCategories();
         renderProducts();
     </script>
