@@ -363,4 +363,65 @@
         }
 
         function showOrderForm() {
-            document.getElementById('start-order-btn').
+            document.getElementById('start-order-btn').style.display = 'none';
+            document.getElementById('order-form').style.display = 'block';
+        }
+
+        async function sendOrder() {
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            const address = document.getElementById('customer-address').value;
+
+            if (!name || !phone || !address) {
+                alert("Пожалуйста, заполните все поля!");
+                return;
+            }
+
+            let text = `🚀 *Новый заказ в SPLITOV 774!*\n\n`;
+            text += `👤 *Имя:* ${name}\n`;
+            text += `📞 *Телефон:* ${phone}\n`;
+            text += `📍 *Адрес:* ${address}\n\n`;
+            text += `📦 *Товары:*\n`;
+            
+            let total = 0;
+            cart.forEach(item => {
+                text += `- ${item.title} (${item.price.toLocaleString()} ₽)\n`;
+                total += item.price;
+            });
+            text += `\n💰 *Итого:* ${total.toLocaleString()} ₽`;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: text,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                if (response.ok) {
+                    alert("Спасибо! Ваш заказ отправлен. Мы свяжемся с вами для подтверждения.");
+                    cart = [];
+                    updateCartCount();
+                    toggleCart();
+                    document.getElementById('customer-name').value = '';
+                    document.getElementById('customer-phone').value = '';
+                    document.getElementById('customer-address').value = '';
+                } else {
+                    alert("Ошибка при отправке заказа. Попробуйте позже.");
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Ошибка сети. Проверьте подключение к интернету.");
+            }
+        }
+
+        renderCategories();
+        renderProducts();
+    </script>
+</body>
+</html>
