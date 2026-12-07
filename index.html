@@ -560,9 +560,7 @@
                     } else if (order.status === 'confirmed') {
                         statusHtml = `<div class="order-status status-confirmed">Подтвержден</div>`;
                         trackHtml = `<button class="track-btn" onclick="toggleTracking(${order.id})">Отследить доставку</button>
-                                     <div class="tracking-container" id="track-${order.id}">
-                                        <!-- Трекинг будет здесь -->
-                                     </div>`;
+                                     <div class="tracking-container" id="track-${order.id}"></div>`;
                     } else {
                         statusHtml = `
                             <div class="order-status status-pending">Ожидает подтверждения</div>
@@ -585,26 +583,91 @@
             }
         }
 
+        // --- ЛОГИКА ТРЕКИНГА ДОСТАВКИ ---
         function toggleTracking(orderId) {
             const container = document.getElementById(`track-${orderId}`);
             if (container.style.display === 'block') {
                 container.style.display = 'none';
                 return;
             }
-
             container.style.display = 'block';
-            container.innerHTML = `
-                <div style="display:flex; justify-content:space-between; margin-bottom: 15px;">
-                    <div style="text-align:center; font-size:10px; color:#FF7A00;"><div style="font-size:20px;">📦</div>Собран</div>
-                    <div style="text-align:center; font-size:10px; color:#888;"><div style="font-size:20px;">🚚</div>В пути</div>
-                    <div style="text-align:center; font-size:10px; color:#888;"><div style="font-size:20px;">🏠</div>Доставлен</div>
-                </div>
-                <div class="tracking-log">
-                    <div class="tracking-log-item current"><span>Заказ собран и передан в доставку</span><span>Сегодня</span></div>
-                    <div class="tracking-log-item"><span>Ожидает отправки</span><span>Вчера</span></div>
-                    <div class="tracking-log-item"><span>Заказ оформлен</span><span>${new Date().toLocaleDateString()}</span></div>
-                </div>
-            `;
+
+            // Находим заказ, чтобы взять время подтверждения (или ставим текущее, если его нет)
+            const order = userData.orders.find(o => o.id === orderId);
+            if (!order.confirmTime) {
+                order.confirmTime = Date.now();
+                localStorage.setItem('splitov_user', JSON.stringify(userData));
+            }
+            
+            // Вычисляем, сколько минут прошло с момента подтверждения
+            const minutesPassed = (Date.now() - order.confirmTime) / 60000;
+
+            // --- ЭТАПЫ ДОСТАВКИ (Время в минутах) ---
+            // Чтобы изменить время, просто поменяйте цифры (например, 1 = 1 минута, 60 = 1 час, 1440 = 1 день)
+            const stages = [
+                { time: 0, icon: '📝', title: 'Заказ оформлен' },
+                { time: 0.5, icon: '📦', title: 'Продавец собирает' },
+                { time: 1, icon: '🚚', title: 'Передан в центр' },
+                { time: 2, icon: '🏢', title: 'В сортировочном' },
+                { time: 3, icon: '🔄', title: 'Прошёл сортировку' },
+                { time: 4, icon: '🚛', title: 'Выехал из центра' },
+                { time: 5, icon: '🛣️', title: 'Едет по маршруту' },
+                { time: 6, icon: '📬', title: 'Прибыл в ПВЗ' },
+                { time: 7, icon: '🏠', title: 'Готов к выдаче!' }
+            ];
+
+            // Определяем текущий этап
+            let currentStage = 0;
+            for (let i = 0; i < stages.length; i++) {
+                if (minutesPassed >= stages[i].time) {
+                    currentStage = i;
+                }
+            }
+
+            // Генерируем HTML для шкалы (верхняя часть)
+            let progressHtml = `<div style="display:flex; justify-content:space-between; margin-bottom: 20px; position: relative;">`;
+            stages.forEach((stage, index) => {
+                const isActive = index <= currentStage;
+                const color = isActive ? '#FF7A00' : '#444';
+                const textColor = isActive ? '#fff' : '#888';
+                progressHtml += `
+                    <div style="text-align:center; flex:1; position: relative; z-index: 2;">
+                        <div style="width: 30px; height: 30px; background: ${isActive ? '#FF7A00' : '#222'}; border: 2px solid ${color}; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; font-size: 14px; color: ${isActive ? '#111' : '#666'};">${stage.icon}</div>
+                        <div style="font-size: 9px; color: ${textColor}; line-height: 1.1; width: 50px; margin: 0 auto;">${stage.title}</div>
+                    </div>
+                `;
+                // Линия между этапами
+                if (index < stages.length - 1) {
+                    progressHtml += `<div style="position: absolute; top: 15px; left: ${(index + 0.5) * (100 / stages.length)}%; width: ${100 / stages.length}%; height: 2px; background: ${index < currentStage ? '#FF7A00' : '#444'}; z-index: 1;"></div>`;
+                }
+            });
+            progressHtml += `</div>`;
+
+            // Генерируем HTML для лога (нижняя часть со списком)
+            let logHtml = `<div class="tracking-log">`;
+            // Показываем этапы с конца (новые сверху)
+            for (let i = currentStage; i >= 0; i--) {
+                const isCurrent = i === currentStage;
+                logHtml += `
+                    <div class="tracking-log-item ${isCurrent ? 'current' : ''}">
+                        <span>${stages[i].title}</span>
+                        <span>${isCurrent ? 'Сейчас' : 'Выполнено'}</span>
+                    </div>
+                `;
+            }
+            logHtml += `</div>`;
+
+            container.innerHTML = progressHtml + logHtml;
+
+            // Автоматическое обновление каждые 5 секунд, если заказ еще в пути
+            if (currentStage < stages.length - 1) {
+                setTimeout(() => {
+                    if (document.getElementById(`track-${orderId}`).style.display === 'block') {
+                        toggleTracking(orderId); // Перерисовываем
+                        toggleTracking(orderId); // Открываем заново
+                    }
+                }, 5000);
+            }
         }
 
         function uploadAvatar() {
@@ -865,7 +928,8 @@
                         date: dateStr,
                         items: [...cart],
                         total: finalTotal,
-                        status: 'pending'
+                        status: 'pending',
+                        confirmTime: null // Добавляем поле для времени подтверждения
                     });
                     localStorage.setItem('splitov_user', JSON.stringify(userData));
 
@@ -900,6 +964,7 @@
             }
         }
 
+        // --- АДМИНКА ---
         function openAdmin() {
             document.getElementById('admin-modal').style.display = 'block';
             document.getElementById('admin-login').style.display = 'block';
@@ -986,6 +1051,9 @@
                 const userOrderIndex = userData.orders.findIndex(o => o.id === orderId);
                 if (userOrderIndex !== -1) {
                     userData.orders[userOrderIndex].status = newStatus;
+                    if (newStatus === 'confirmed' && !userData.orders[userOrderIndex].confirmTime) {
+                         userData.orders[userOrderIndex].confirmTime = Date.now();
+                    }
                     localStorage.setItem('splitov_user', JSON.stringify(userData));
                 }
 
