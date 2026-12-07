@@ -111,6 +111,19 @@
         .status-confirmed { background-color: rgba(0, 255, 0, 0.2); color: #00FF00; }
         .status-cancelled { background-color: rgba(255, 0, 0, 0.2); color: #ff4444; }
         .cancel-btn { background-color: transparent; border: 1px solid #ff4444; color: #ff4444; padding: 8px; border-radius: 8px; width: 100%; margin-top: 10px; cursor: pointer; font-weight: bold; }
+        .track-btn { background-color: #2AABEE; color: #fff; padding: 10px; border-radius: 8px; width: 100%; margin-top: 10px; cursor: pointer; font-weight: bold; border: none; }
+
+        /* Трекинг */
+        .tracking-container { display: none; margin-top: 15px; background: #111; padding: 15px; border-radius: 10px; border: 1px solid #444; }
+        .tracking-progress { display: flex; justify-content: space-between; margin-bottom: 20px; position: relative; }
+        .tracking-step { text-align: center; flex: 1; font-size: 10px; color: #888; }
+        .tracking-icon { width: 30px; height: 30px; background: #222; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; border: 2px solid #444; font-size: 14px; }
+        .tracking-step.active .tracking-icon { background: #FF7A00; border-color: #FF7A00; color: #111; }
+        .tracking-step.active { color: #fff; font-weight: bold; }
+        
+        .tracking-log { font-size: 12px; color: #aaa; line-height: 1.6; }
+        .tracking-log-item { display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding: 5px 0; }
+        .tracking-log-item.current { color: #FF7A00; font-weight: bold; }
 
         /* Корзина (модальное окно) */
         .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; }
@@ -137,7 +150,7 @@
         
         .checkout-btn { background-color: #FF7A00; color: #111; width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; margin-top: 10px; cursor: pointer; font-size: 16px; }
         .cart-total { text-align: right; font-size: 18px; font-weight: bold; color: #FF7A00; margin-top: 15px; }
-        
+
         /* Промокод */
         .promo-box { display: flex; gap: 10px; margin-top: 15px; }
         .promo-box input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; }
@@ -291,7 +304,6 @@
             <div id="cart-items"><p>Корзина пуста</p></div>
             <div class="cart-total" id="cart-total">Итого: 0 ₽</div>
 
-            <!-- Блок промокода -->
             <div class="promo-box">
                 <input type="text" id="promo-input" placeholder="Промокод">
                 <button onclick="applyPromo()">Применить</button>
@@ -448,7 +460,7 @@
             { name: "SilverBullet", date: "05.10.2026", text: "Отличный магазин. Заказывал Pixel, все четко, без обмана.", rating: 5 },
             { name: "CrazyCat", date: "02.10.2026", text: "Телефон пришел быстро, упакован отлично. Спасибо большое!", rating: 5 },
             { name: "LuckyStrike", date: "28.09.2026", text: "Очень вежливый продавец. Помог выбрать подарок жене. Она в восторге!", rating: 5 },
-            { name: "Злой_Ежик", date: "25.09.2026", text: "Взял iPhone 17 Air, легкий, красивый. Доставили быстро, рекоменду.", rating: 5 },
+            { name: "Злой_Ежик", date: "25.09.2026", text: "Взял iPhone 17 Air, легкий, красивый. Доставили быстро, рекомендую.", rating: 5 },
             { name: "Matrix", date: "22.09.2026", text: "Все на высшем уровне. Техника оригинальная, гарантия есть. Спасибо!", rating: 5 },
             { name: "Neo", date: "20.09.2026", text: "Заказывал Watch Ultra, пришли быстро. Очень доволен покупкой.", rating: 5 },
             { name: "Trinity", date: "18.09.2026", text: "Быстрая доставка, отличное качество. Магазин супер!", rating: 5 },
@@ -462,8 +474,7 @@
         let cart = [];
         let currentCategory = "Все";
         let selectedPayment = "СБП";
-        let currentDiscount = 0; // Скидка в процентах
-
+        let currentDiscount = 0;
         let userData = JSON.parse(localStorage.getItem('splitov_user')) || { name: '', phone: '', orders: [], avatar: '', totalSpent: 0 };
 
         function switchTab(tab) {
@@ -496,7 +507,6 @@
             event.currentTarget.style.borderColor = '#FF7A00';
         }
 
-        // --- СИСТЕМА УРОВНЕЙ И ПРОФИЛЯ ---
         function getUserLevel(total) {
             if (total >= 1000000) return { level: 5, discount: 20, name: 'Легенда' };
             if (total >= 500000) return { level: 4, discount: 15, name: 'Профи' };
@@ -512,28 +522,21 @@
             const levelEl = document.getElementById('user-level');
             const ordersList = document.getElementById('orders-list');
 
-            // Аватарка
             if (userData.avatar) {
                 avatarEl.innerHTML = `<img src="${userData.avatar}" style="width:100%; height:100%; object-fit:cover;">`;
             } else {
                 avatarEl.innerText = userData.name ? userData.name[0].toUpperCase() : '?';
             }
 
-            // Имя и уровень
             nameEl.innerText = userData.name || 'Гость';
-            
             let total = 0;
-            userData.orders.forEach(o => {
-                if(o.status !== 'cancelled') total += o.total;
-            });
+            userData.orders.forEach(o => { if(o.status !== 'cancelled') total += o.total; });
             userData.totalSpent = total;
-            
             spentEl.innerText = `Сумма покупок: ${total.toLocaleString()} ₽`;
             
             const levelData = getUserLevel(total);
             levelEl.innerText = `Уровень ${levelData.level} (${levelData.name}) - Скидка ${levelData.discount}%`;
             
-            // Отрисовка истории заказов
             if (userData.orders.length === 0) {
                 ordersList.innerHTML = `<p style="color: #888; font-size: 14px;">У вас пока нет истории заказов.</p>`;
             } else {
@@ -550,10 +553,16 @@
                     `).join('');
 
                     let statusHtml = '';
+                    let trackHtml = '';
+
                     if (order.status === 'cancelled') {
                         statusHtml = `<div class="order-status status-cancelled">Отменен</div>`;
                     } else if (order.status === 'confirmed') {
                         statusHtml = `<div class="order-status status-confirmed">Подтвержден</div>`;
+                        trackHtml = `<button class="track-btn" onclick="toggleTracking(${order.id})">Отследить доставку</button>
+                                     <div class="tracking-container" id="track-${order.id}">
+                                        <!-- Трекинг будет здесь -->
+                                     </div>`;
                     } else {
                         statusHtml = `
                             <div class="order-status status-pending">Ожидает подтверждения</div>
@@ -569,13 +578,35 @@
                         ${itemsHtml}
                         <div class="order-history-total">Итого: ${order.total.toLocaleString()} ₽</div>
                         ${statusHtml}
+                        ${trackHtml}
                     `;
                     ordersList.appendChild(card);
                 });
             }
         }
 
-        // Загрузка аватарки
+        function toggleTracking(orderId) {
+            const container = document.getElementById(`track-${orderId}`);
+            if (container.style.display === 'block') {
+                container.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'block';
+            container.innerHTML = `
+                <div style="display:flex; justify-content:space-between; margin-bottom: 15px;">
+                    <div style="text-align:center; font-size:10px; color:#FF7A00;"><div style="font-size:20px;">📦</div>Собран</div>
+                    <div style="text-align:center; font-size:10px; color:#888;"><div style="font-size:20px;">🚚</div>В пути</div>
+                    <div style="text-align:center; font-size:10px; color:#888;"><div style="font-size:20px;">🏠</div>Доставлен</div>
+                </div>
+                <div class="tracking-log">
+                    <div class="tracking-log-item current"><span>Заказ собран и передан в доставку</span><span>Сегодня</span></div>
+                    <div class="tracking-log-item"><span>Ожидает отправки</span><span>Вчера</span></div>
+                    <div class="tracking-log-item"><span>Заказ оформлен</span><span>${new Date().toLocaleDateString()}</span></div>
+                </div>
+            `;
+        }
+
         function uploadAvatar() {
             const url = prompt("Введите ссылку на картинку (URL) или оставьте пустым для сброса:");
             if (url !== null) {
@@ -597,7 +628,6 @@
             }
         }
 
-        // --- ПРОМОКОДЫ ---
         function applyPromo() {
             const code = document.getElementById('promo-input').value.toUpperCase();
             const promoMsg = document.getElementById('promo-success');
@@ -606,7 +636,7 @@
                 currentDiscount = 10;
                 promoMsg.style.display = 'block';
                 promoMsg.innerText = 'Промокод на 10% применен!';
-                renderCartItems(); // Пересчитываем корзину
+                renderCartItems();
             } else if (code === 'SPLITOV20') {
                 currentDiscount = 20;
                 promoMsg.style.display = 'block';
@@ -621,8 +651,30 @@
             }
         }
 
-        // --- КОРЗИНА ---
-        function renderReviews() { /* ... */ }
+        function renderReviews() {
+            const reviewsList = document.getElementById('reviews-list');
+            reviewsList.innerHTML = '';
+            
+            reviews.forEach(review => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">${review.name[0]}</div>
+                            <div>
+                                <div class="reviewer-name">${review.name}</div>
+                                <div class="verified-badge">✓ Подтверждённая покупка</div>
+                            </div>
+                        </div>
+                        <div class="review-date">${review.date}</div>
+                    </div>
+                    <div class="review-stars">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</div>
+                    <div class="review-text">${review.text}</div>
+                `;
+                reviewsList.appendChild(card);
+            });
+        }
 
         function renderCategories() {
             const categoryList = document.getElementById('category-list');
@@ -817,7 +869,6 @@
                     });
                     localStorage.setItem('splitov_user', JSON.stringify(userData));
 
-                    // Общая база
                     let allOrdersGlobal = JSON.parse(localStorage.getItem('splitov_all_orders')) || [];
                     allOrdersGlobal.push({
                         id: orderId,
@@ -839,7 +890,7 @@
                     updateCartCount();
                     toggleCart();
                     document.getElementById('customer-pvz').value = '';
-                    renderProfile(); // Обновляем профиль
+                    renderProfile(); 
                 } else {
                     alert("Ошибка при отправке заказа.");
                 }
@@ -849,7 +900,6 @@
             }
         }
 
-        // --- АДМИНКА ---
         function openAdmin() {
             document.getElementById('admin-modal').style.display = 'block';
             document.getElementById('admin-login').style.display = 'block';
