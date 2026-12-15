@@ -430,9 +430,9 @@
             { id: 40, title: "iPad Pro 11 M5", price: 70000, oldPrice: 90000, category: "iPad", image: images.ipad }
         ];
 
-        // ТОЛЬКО РЕАЛЬНЫЕ ОТЗЫВЫ
+        // === ТОЛЬКО ВАШИ 2 РЕАЛЬНЫХ ОТЗЫВА ===
         const reviews = [
-            { name: "босс", date: "07.12.2026", text: "Спасибо телефон четко работает)", rating: 5 },
+            { name: "босс", date: "07.12.2026", text: "Спасибо, телефон четко работает)", rating: 5 },
             { name: "Салем", date: "07.12.2026", text: "Оплата подтверждена, жду посылку. Спасибо большое!", rating: 5 }
         ];
 
@@ -557,18 +557,14 @@
             }
             container.style.display = 'block';
 
-            // Находим заказ, чтобы взять время подтверждения (или ставим текущее, если его нет)
             const order = userData.orders.find(o => o.id === orderId);
             if (!order.confirmTime) {
                 order.confirmTime = Date.now();
                 localStorage.setItem('splitov_user', JSON.stringify(userData));
             }
             
-            // Вычисляем, сколько минут прошло с момента подтверждения
             const minutesPassed = (Date.now() - order.confirmTime) / 60000;
 
-            // --- ЭТАПЫ ДОСТАВКИ (Время в минутах) ---
-            // Чтобы изменить время, просто поменяйте цифры (например, 1 = 1 минута, 60 = 1 час, 1440 = 1 день)
             const stages = [
                 { time: 0, icon: '📝', title: 'Заказ оформлен' },
                 { time: 0.5, icon: '📦', title: 'Продавец собирает' },
@@ -581,7 +577,6 @@
                 { time: 7, icon: '🏠', title: 'Готов к выдаче!' }
             ];
 
-            // Определяем текущий этап
             let currentStage = 0;
             for (let i = 0; i < stages.length; i++) {
                 if (minutesPassed >= stages[i].time) {
@@ -589,7 +584,6 @@
                 }
             }
 
-            // Генерируем HTML для шкалы (верхняя часть)
             let progressHtml = `<div style="display:flex; justify-content:space-between; margin-bottom: 20px; position: relative;">`;
             stages.forEach((stage, index) => {
                 const isActive = index <= currentStage;
@@ -601,16 +595,13 @@
                         <div style="font-size: 9px; color: ${textColor}; line-height: 1.1; width: 50px; margin: 0 auto;">${stage.title}</div>
                     </div>
                 `;
-                // Линия между этапами
                 if (index < stages.length - 1) {
                     progressHtml += `<div style="position: absolute; top: 15px; left: ${(index + 0.5) * (100 / stages.length)}%; width: ${100 / stages.length}%; height: 2px; background: ${index < currentStage ? '#FF7A00' : '#444'}; z-index: 1;"></div>`;
                 }
             });
             progressHtml += `</div>`;
 
-            // Генерируем HTML для лога (нижняя часть со списком)
             let logHtml = `<div class="tracking-log">`;
-            // Показываем этапы с конца (новые сверху)
             for (let i = currentStage; i >= 0; i--) {
                 const isCurrent = i === currentStage;
                 logHtml += `
@@ -624,12 +615,11 @@
 
             container.innerHTML = progressHtml + logHtml;
 
-            // Автоматическое обновление каждые 5 секунд, если заказ еще в пути
             if (currentStage < stages.length - 1) {
                 setTimeout(() => {
                     if (document.getElementById(`track-${orderId}`).style.display === 'block') {
-                        toggleTracking(orderId); // Перерисовываем
-                        toggleTracking(orderId); // Открываем заново
+                        toggleTracking(orderId);
+                        toggleTracking(orderId);
                     }
                 }, 5000);
             }
@@ -894,7 +884,7 @@
                         items: [...cart],
                         total: finalTotal,
                         status: 'pending',
-                        confirmTime: null // Добавляем поле для времени подтверждения
+                        confirmTime: null
                     });
                     localStorage.setItem('splitov_user', JSON.stringify(userData));
 
