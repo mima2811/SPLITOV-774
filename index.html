@@ -191,18 +191,18 @@
     <div class="reviews-page" id="page-reviews">
         <div class="reviews-header">
             <h2>Отзывы</h2>
-            <div class="reviews-badge">● 90% положительных</div>
+            <div class="reviews-badge">● 100% положительных</div>
         </div>
 
         <div class="rating-box">
             <div style="text-align: center;">
-                <div class="rating-number">4.9</div>
+                <div class="rating-number">5.0</div>
                 <div class="rating-stars">★★★★★</div>
-                <div class="rating-count">40 оценок</div>
+                <div class="rating-count">2 оценки</div>
             </div>
             <div class="rating-bars">
-                <div class="rating-bar-row"><span>5★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 90%"></div></div><span>36</span></div>
-                <div class="rating-bar-row"><span>4★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 10%"></div></div><span>4</span></div>
+                <div class="rating-bar-row"><span>5★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 100%"></div></div><span>2</span></div>
+                <div class="rating-bar-row"><span>4★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
                 <div class="rating-bar-row"><span>3★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
                 <div class="rating-bar-row"><span>2★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
                 <div class="rating-bar-row"><span>1★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width: 0%"></div></div><span>0</span></div>
@@ -258,7 +258,7 @@
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
             <div class="faq-question"><span>Что будет, если я оформлю заказ через ваше приложение? Я несу ответственность?</span><div class="faq-icon">⌄</div></div>
-            <div class="faq-answer"><p>Вы несете ответственность только за оплату и получение товара. Мы берем на себя все риски по доставке и качеству. Если что-то пойдет не так — мы решим вопрос в вашу пользу.</p></div>
+            <div class="faq-answer"><p>Нет, вы не несете ответственности. Вы покупаете товар напрямую у нас (SPLITOV 774). Все вопросы по сделке, доставке, упаковке и качеству берем на себя мы. С Wildberries вы никак не связаны — они выступают исключительно как пункт выдачи, куда мы отправляем ваш заказ.</p></div>
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
             <div class="faq-question"><span>Могут ли заблокировать телефон, купленный в сплит по IMEI?</span><div class="faq-icon">⌄</div></div>
@@ -430,45 +430,10 @@
             { id: 40, title: "iPad Pro 11 M5", price: 70000, oldPrice: 90000, category: "iPad", image: images.ipad }
         ];
 
+        // ТОЛЬКО РЕАЛЬНЫЕ ОТЗЫВЫ
         const reviews = [
-            { name: "xX_NoobMaster_Xx", date: "06.12.2026", text: "Телефон топ, но ждал 5 дней вместо 3. Обидно, но качество супер.", rating: 4 },
-            { name: "ProGamer2010", date: "04.12.2026", text: "Заказ пришел на день позже, но упаковано отлично. Скидка на следующий заказ компенсировала ожидание.", rating: 4 },
-            { name: "Sneaky_Beast", date: "01.12.2026", text: "Доставка чуть задержалась (4 дня), но продавец на связи, все объяснил. Товар оригинал.", rating: 4 },
-            { name: "Люцифер", date: "28.11.2026", text: "Ждал 4 дня. В целом норм, но хотелось бы быстрее. Сам телефон без нареканий.", rating: 4 },
-            { name: "Dark_Soul_777", date: "05.12.2026", text: "Заказывал iPhone 17 Pro Max. Пришел быстро, все оригинальное, упаковка не вскрыта. Очень доволен!", rating: 5 },
-            { name: "Мария", date: "04.12.2026", text: "Спасибо за Samsung S26 Ultra! Телефон просто огонь, камера супер. Доставка порадовала.", rating: 5 },
-            { name: "Дмитрий", date: "02.12.2026", text: "Брал AirPods, все отлично, звук чистый. Продавец на связи, помог с выбором.", rating: 5 },
-            { name: "Елена", date: "28.11.2026", text: "Отличный магазин! Заказывала Apple Watch, пришли в идеальном состоянии. Буду брать еще.", rating: 5 },
-            { name: "Иван", date: "25.11.2026", text: "PlayStation 5 — мечта! Цена ниже, чем в магазинах. Спасибо SPLITOV 774!", rating: 5 },
-            { name: "Ольга", date: "22.11.2026", text: "Очень быстрая доставка. Заказала Xiaomi, пришел на следующий день. Все работает.", rating: 5 },
-            { name: "Сергей", date: "18.11.2026", text: "Купил iPad для работы. Качество на высоте, продавец проконсультировал по всем вопросам.", rating: 5 },
-            { name: "Анна", date: "15.11.2026", text: "Лучший магазин электроники! Заказываю уже второй раз. Всегда все честно и быстро.", rating: 5 },
-            { name: "Максим", date: "10.11.2026", text: "Pixel Pro Fold — космос! Пришел в целости, все проверили при мне. Рекомендую!", rating: 5 },
-            { name: "Кристина", date: "07.11.2026", text: "Спасибо за iPhone 16 Pro, подарила мужу, он в восторге! Обязательно вернусь еще.", rating: 5 },
-            { name: "Vlad_King", date: "05.11.2026", text: "Брал iPhone 17, все четко, привезли на такси. Очень удобно.", rating: 5 },
-            { name: "Artem_Pro", date: "03.11.2026", text: "Ребята красавцы, помогли с выбором, подсказали по характеристикам. Спасибо!", rating: 5 },
-            { name: "Kotik_Mur", date: "01.11.2026", text: "Заказала себе и мужу AirPods. Оригинал 100%. Продавец очень вежливый.", rating: 5 },
-            { name: "ShadowStrike", date: "28.10.2026", text: "PS5 пришла в целости, джойстик работает идеально. Спасибо за скидку!", rating: 5 },
-            { name: "MegaTron", date: "25.10.2026", text: "Взял iPhone 18 Pro, камера это что-то невероятное. Доставили быстро.", rating: 5 },
-            { name: "Дима", date: "22.10.2026", text: "Хороший магазин, цены реально ниже. Заказал часы, все супер.", rating: 5 },
-            { name: "Frosty", date: "20.10.2026", text: "Самсунг пришел быстро, качество отличное. Буду заказывать еще технику.", rating: 5 },
-            { name: "FireDragon", date: "18.10.2026", text: "Лучший продавец! Все объяснил, показал, помог с настройкой. Спасибо!", rating: 5 },
-            { name: "IceQueen", date: "15.10.2026", text: "Заказала Xiaomi, пришел в идеале. Очень довольна покупкой.", rating: 5 },
-            { name: "NightWolf", date: "12.10.2026", text: "Оперативно отправили, упаковка надежная. Рекомендую SPLITOV!", rating: 5 },
-            { name: "GhostRider", date: "10.10.2026", text: "Купил iPad для учебы, пришел быстро. Все работает, батарея держит.", rating: 5 },
-            { name: "RedFox", date: "08.10.2026", text: "PlayStation 5 — огонь! Доставили прямо домой, проверили при мне.", rating: 5 },
-            { name: "SilverBullet", date: "05.10.2026", text: "Отличный магазин. Заказывал Pixel, все четко, без обмана.", rating: 5 },
-            { name: "CrazyCat", date: "02.10.2026", text: "Телефон пришел быстро, упакован отлично. Спасибо большое!", rating: 5 },
-            { name: "LuckyStrike", date: "28.09.2026", text: "Очень вежливый продавец. Помог выбрать подарок жене. Она в восторге!", rating: 5 },
-            { name: "Злой_Ежик", date: "25.09.2026", text: "Взял iPhone 17 Air, легкий, красивый. Доставили быстро, рекомендую.", rating: 5 },
-            { name: "Matrix", date: "22.09.2026", text: "Все на высшем уровне. Техника оригинальная, гарантия есть. Спасибо!", rating: 5 },
-            { name: "Neo", date: "20.09.2026", text: "Заказывал Watch Ultra, пришли быстро. Очень доволен покупкой.", rating: 5 },
-            { name: "Trinity", date: "18.09.2026", text: "Быстрая доставка, отличное качество. Магазин супер!", rating: 5 },
-            { name: "Morpheus", date: "15.09.2026", text: "Купил Samsung, все работает идеально. Спасибо за консультацию.", rating: 5 },
-            { name: "Cypher", date: "12.09.2026", text: "Пришло быстро, все оригинальное. Буду брать еще.", rating: 5 },
-            { name: "Tank", date: "10.09.2026", text: "Заказ пришел целый, доставили в срок. Телефон бомба!", rating: 5 },
-            { name: "Agent_Smith", date: "07.09.2026", text: "Очень удобный сайт, заказ оформил за минуту. Жду теперь PS5.", rating: 5 },
-            { name: "Mouse", date: "05.09.2026", text: "Доставка быстрая, продавец на связи. Рекомендую всем!", rating: 5 }
+            { name: "босс", date: "07.12.2026", text: "Спасибо телефон четко работает)", rating: 5 },
+            { name: "Салем", date: "07.12.2026", text: "Оплата подтверждена, жду посылку. Спасибо большое!", rating: 5 }
         ];
 
         let cart = [];
